@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#f1eee6"/>
+<title>OpenClash 与 AdGuard Home 的分层 DNS — Elowen</title>
+<meta name="description" content="在 iStoreOS 上用 OpenClash 与 AdGuard Home 搭三层 DNS：去广告、防泄漏、fake-ip 分流。含排查顺序与六个真实踩坑。"/>
+<link rel="canonical" href="https://ybx77.github.io/posts/dns-setup.html"/>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1eee6'/%3E%3Ctext x='30' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%2316150f'%3Ee%3C/text%3E%3Ccircle cx='52' cy='13' r='4.5' fill='%23cf4520'/%3E%3C/svg%3E"/>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/instrument-serif.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("../assets/fonts/instrument-serif-italic.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/jetbrains-mono.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/noto-serif-sc-600.woff2") format("woff2")}
+:root{
+  --bg:#f1eee6; --bg-2:#e9e4d8; --paper:#faf8f2;
+  --ink:#16150f; --ink-2:#3c392e; --muted:#7a7462;
+  --line:rgba(22,21,15,.14); --line-2:rgba(22,21,15,.07);
+  --accent:#cf4520; --accent-soft:rgba(207,69,32,.1);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  --display:"Instrument Serif","Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.75,.2,1);
+  --pad:clamp(20px,6vw,80px);
+}
+html[data-theme="dark"]{
+  --bg:#13120e; --bg-2:#1a1813; --paper:#1a1813;
+  --ink:#efeade; --ink-2:#c7c1b2; --muted:#8d8777;
+  --line:rgba(239,234,222,.16); --line-2:rgba(239,234,222,.08);
+  --accent:#ff6b3d; --accent-soft:rgba(255,107,61,.085);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .4s ease,color .4s ease;
+}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.3}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+
+.top{position:sticky;left:0;right:0;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:68px;width:min(1280px,100% - calc(var(--pad)*2));margin-inline:auto}
+.brand{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--display);font-size:1.45rem}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-6px)}
+.top-ctl{display:flex;align-items:center;gap:14px}
+.theme-btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:100px;transition:color .2s,border-color .2s}
+.theme-btn:hover{color:var(--accent);border-color:var(--accent)}
+
+.article{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;padding:clamp(46px,8vw,84px) 0 0}
+.head{border-bottom:1px solid var(--line);padding-bottom:clamp(26px,4vw,38px)}
+.hd-meta{color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.95rem,4.6vw,2.9rem);line-height:1.22;letter-spacing:-.02em;
+  margin:16px 0 0;text-wrap:balance;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{
+  font-size:1.06rem;color:var(--ink-2);margin:20px 0 0;line-height:1.75;
+  padding-left:18px;border-left:2px solid var(--line);
+}
+
+.toc{border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:8px}
+.toc b{display:block;color:var(--muted);font-weight:400;margin-bottom:11px}
+.toc ol{margin:0;padding-left:20px;font-size:.9rem;color:var(--ink-2);columns:2;column-gap:34px}
+.toc li{margin:5px 0;list-style:decimal}
+.toc li::marker{color:var(--muted);font-family:var(--mono);font-size:.8em}
+.toc a{transition:color .15s}
+.toc a:hover{color:var(--accent)}
+@media(max-width:560px){.toc ol{columns:1}}
+
+h2{
+  font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.8vw,1.75rem);
+  line-height:1.35;letter-spacing:-.01em;margin:2.6em 0 .7em;
+  padding-top:1.1em;border-top:1px solid var(--line-2);
+}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-family:var(--sans);font-weight:600;font-size:1rem;margin:1.9em 0 .5em;color:var(--ink)}
+p{margin:1em 0;color:var(--ink-2)}
+ul,ol{margin:1em 0;padding-left:1.4em;color:var(--ink-2)}
+li{margin:.42em 0}
+li::marker{color:var(--muted)}
+strong{color:var(--ink);font-weight:600}
+em{font-style:normal;background:var(--accent-soft);padding:.06em .28em;border-radius:2px}
+
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);padding:.14em .42em;border-radius:3px;color:var(--ink)}
+pre{
+  background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;
+  padding:16px 18px;overflow-x:auto;margin:1.3em 0;font-size:.8rem;line-height:1.7;
+}
+pre code{background:none;padding:0;font-size:inherit;color:var(--ink-2)}
+pre .c{color:var(--muted)}
+pre .k{color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.87rem}
+th{
+  text-align:left;color:var(--muted);font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.09em;text-transform:uppercase;font-weight:400;
+  padding:0 12px 9px 0;border-bottom:1px solid var(--line);
+}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+td:first-child{color:var(--ink);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+
+.ascii{
+  font-family:var(--mono);font-size:.76rem;line-height:1.75;
+  background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;
+  padding:18px 20px;margin:1.4em 0;color:var(--ink-2);
+  overflow-x:auto;white-space:pre;
+}
+
+.note{
+  border-left:2px solid var(--accent);background:var(--accent-soft);
+  padding:14px 18px;margin:1.4em 0;border-radius:0 4px 4px 0;
+}
+.note b{display:block;color:var(--accent);font-weight:400;margin-bottom:5px}
+.note p{margin:.4em 0;font-size:.95rem;color:var(--ink-2)}
+
+.end{margin-top:3.4em;padding-top:1.6em;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.end a{color:var(--accent);border-bottom:1px solid var(--line);transition:border-color .15s}
+.end a:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
+.foot-in{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
+.foot-in a{transition:color .15s}
+.foot-in a:hover{color:var(--accent)}
+
+@media(max-width:560px){
+  body{font-size:15.5px}
+  pre{font-size:.75rem;padding:13px 14px}
+  table{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Elowen<span class="brand-dot"></span></a>
+    <div class="top-ctl">
+      <a class="theme-btn" href="../index.html">← 首页</a>
+      <button class="theme-btn" id="themeBtn" type="button">主题</button>
+    </div>
+  </div>
+</header>
+
+<main class="article">
+<article>
+
+  <div class="head">
+    <div class="hd-meta mono">
+      <span>2026.11.29</span><span>网络</span><span>约 12 分钟</span>
+    </div>
+    <h1>OpenClash 与 AdGuard Home 的<em>分层 DNS</em></h1>
+    <p class="lede">去广告交给 AdGuard，分流交给 Clash，中间那层 dnsmasq 必须变成纯管道。这套配置我推倒重来了六次，最大的收获不是「怎么配」，而是「怎么查」——DNS 出错时，症状往往长得完全不像 DNS 问题。</p>
+  </div>
+
+  <div class="toc">
+    <b class="mono">目录</b>
+    <ol>
+      <li><a href="#why">为什么不能只装一个</a></li>
+      <li><a href="#arch">三层架构与端口</a></li>
+      <li><a href="#layer">每层配什么</a></li>
+      <li><a href="#leak">泄漏是怎么发生的</a></li>
+      <li><a href="#debug">排查顺序</a></li>
+      <li><a href="#pitfall">六个坑</a></li>
+      <li><a href="#faq">常见误解</a></li>
+    </ol>
+  </div>
+
+  <h2 id="why">为什么不能只装一个</h2>
+  <p>AdGuard Home 和 OpenClash 的 DNS 职责不重叠，但也绝对不能随便接线。</p>
+  <p>AdGuard 擅长<strong>过滤</strong>：它有规则库、查询日志、拦截统计，能告诉你某个域名今天被拦了多少次。OpenClash 擅长<strong>分流</strong>：它知道哪个域名该走代理，还能用 fake-ip 让判断更准。</p>
+  <p>只装 AdGuard，你得到广告过滤，但国外网站照旧打不开。只装 OpenClash，你能上网，但没有细粒度过滤和可读的日志。两个都装、但接错顺序，就会出现我遇到过的情况——<em>广告拦不住、DNS 泄漏、VPN 突然断掉</em>，而三个症状的根因各不相同。</p>
+
+  <h2 id="arch">三层架构与端口</h2>
+  <p>正确的数据流，从客户端一路向下：</p>
+
+<div class="ascii">客户端（手机 / 电脑，网关与 DNS 都指向 10.0.0.232）
+   │
+   ▼  :53
+AdGuard Home        广告过滤、查询日志、DNS 缓存
+   │
+   ▼  上游 127.0.0.1:1745
+dnsmasq             内部转发层，不做判断
+   │
+   ▼  no-resolv，上游固定 127.0.0.1#7874
+clash (mihomo)      fake-ip、规则分流、DoH
+   │
+   ├── 国内域名 → doh.pub / dns.alidns.com（规则强制 DIRECT）
+   └── 国外域名 → dns.google / dns.cloudflare.com（走代理）</div>
+
+  <table>
+    <tr><th>服务</th><th>端口</th><th>职责</th></tr>
+    <tr><td>AdGuard Home</td><td><code>53</code></td><td>客户端入口，过滤与日志</td></tr>
+    <tr><td>AdGuard 面板</td><td><code>13800</code></td><td>Web 管理</td></tr>
+    <tr><td>dnsmasq</td><td><code>1745</code></td><td>内部转发</td></tr>
+    <tr><td>clash DNS</td><td><code>7874</code></td><td>fake-ip 与分流</td></tr>
+    <tr><td>clash 混合代理</td><td><code>7893</code></td><td>HTTP/SOCKS</td></tr>
+    <tr><td>clash API</td><td><code>9090</code></td><td>节点与状态</td></tr>
+  </table>
+
+  <div class="note">
+    <b>关键认知</b>
+    <p>dnsmasq 看着多余，但它是 OpenWrt 的固有组件，承载 DHCP 和本地域名解析，很难彻底移除。所以正确做法不是删掉它，而是<strong>把它变成纯管道</strong>——上游只指向 clash，别的什么都不许问。</p>
+  </div>
+
+  <h2 id="layer">每层配什么</h2>
+
+  <h3>AdGuard Home</h3>
+  <p>Web 界面里最重要的只有「上游 DNS」：</p>
+  <pre><code>127.0.0.1:1745</code></pre>
+  <p>指向 dnsmasq，<strong>不要直接指 7874</strong>，原因见后面的「误报」一节。其余开关：过滤开启、保护开启、拦截模式用默认。</p>
+
+  <h3>dnsmasq（最容易漏的一环）</h3>
+  <p>在 <code>/etc/config/dhcp</code> 设两个值：</p>
+  <pre><code>uci set dhcp.cfg01411c.noresolv=1
+uci add_list dhcp.cfg01411c.server=127.0.0.1#7874
+uci commit dhcp
+/etc/init.d/dnsmasq restart</code></pre>
+  <p><code>noresolv=1</code> 的意思是<strong>禁止读取 WAN 下发的 DNS</strong>。如果它是 0，dnsmasq 会去读 <code>/tmp/resolv.conf.d/resolv.conf.auto</code>，里面通常是主路由地址——查询就绕过 clash 直接问了运营商。</p>
+
+  <div class="note">
+    <b>这是我踩过最深的坑</b>
+    <p>AdGuard 和 clash 都配好了，但 VPN 突然打不开谷歌。查了半天才发现 <code>www.google.com</code> 被解析成了 Facebook 的 IP——因为 dnsmasq 绕过 clash 问了主路由，拿到了污染结果。</p>
+  </div>
+
+  <h3>clash 的 DNS 段</h3>
+  <p>四条 DoH 并行，国内两条负责速度，国外两条负责准确性：</p>
+  <pre><code><span class="k">nameserver</span>:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - https://dns.google/dns-query
+  - https://dns.cloudflare.com/dns-query
+
+<span class="k">enhanced-mode</span>: fake-ip
+<span class="k">fake-ip-range</span>: 198.18.0.1/16
+<span class="k">listen</span>: 0.0.0.0:7874</code></pre>
+
+  <p>再加三条自定义规则，让 clash 自己发 DoH 时走代理：</p>
+  <pre><code>- "DOMAIN,dns.google,🚀 节点选择"
+- "DOMAIN,dns.cloudflare.com,🚀 节点选择"
+- "DOMAIN-SUFFIX,dns.cloudflare.com,🚀 节点选择"</code></pre>
+  <p>没有这三条，clash 的 DoH 会从你家 IP 直接发给谷歌，dnsleaktest 依然能看到本地 ISP。</p>
+
+  <h2 id="leak">泄漏是怎么发生的</h2>
+  <p>「泄漏」听起来抽象，其实只有一句话：<strong>你的 DNS 查询从非代理通道发出去了，被别人看到</strong>。</p>
+  <p>四个常见泄漏点，按隐蔽程度排序：</p>
+  <ol>
+    <li><strong>dnsmasq 绕过 clash</strong>——最隐蔽，没有明显症状，只是解析结果不对</li>
+    <li><strong>clash 的 DoH 走直连</strong>——dnsleaktest 会显示国内 ISP</li>
+    <li><strong>客户端自己配了外部 DNS</strong>——比如手机开了私人 DNS</li>
+    <li><strong>IPv6 DNS 没接管</strong>——IPv4 走代理，IPv6 裸奔</li>
+  </ol>
+  <p>第 4 点值得单独说。如果 LAN 有全局 IPv6 地址和 IPv6 默认路由，但没接管 IPv6 的 DNS，就会出现「IPv4 走代理、IPv6 直连」的混合泄漏。检查方法：</p>
+  <pre><code>ip -6 addr show br-lan | grep "scope global"
+ip -6 route show default</code></pre>
+  <p>两条都没输出，说明没有 IPv6 泄漏风险。</p>
+
+  <h2 id="debug">排查顺序</h2>
+  <p>DNS 出问题时，<strong>不要凭感觉改配置</strong>。按下面顺序逐层测。</p>
+
+  <h3>第一步：先分清你测的是哪一层</h3>
+  <p>在路由器本机执行 <code>dig @127.0.0.1 -p 53</code>，这个查询走的是 OUTPUT 链，会被 OpenClash 的出站规则劫持到 1745，<strong>根本到不了 AdGuard</strong>。用它判断「AdGuard 有没有拦截」必然是错的。我第一次排查就栽在这里，得出了完全相反的结论。</p>
+  <p>要测 AdGuard 的真实行为，用它自己的 API：</p>
+  <pre><code>curl -s -u admin:密码 \
+  "http://127.0.0.1:13800/control/filtering/check_host?name=域名"
+
+curl -s -u admin:密码 \
+  "http://127.0.0.1:13800/control/querylog?limit=50"
+
+curl -s -u admin:密码 \
+  "http://127.0.0.1:13800/control/stats"</code></pre>
+
+  <h3>第二步：逐跳 dig，定位污染在哪层</h3>
+  <pre><code>dig +short www.google.com @127.0.0.1 -p 53     <span class="c"># AdGuard</span>
+dig +short www.google.com @127.0.0.1 -p 1745   <span class="c"># dnsmasq</span>
+dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></code></pre>
+  <p>正常应该返回 <code>198.18.x.x</code>（fake-ip）。哪一跳返回真实 IP 或明显错误的地址，问题就在那层。</p>
+  <p><strong>典型污染特征</strong>：<code>www.google.com</code> 解析出 <code>157.240.7.20</code>——这是 Facebook 的 IP。看到这种就怀疑 dnsmasq。</p>
+
+  <h3>第三步：看 clash 日志判断流向</h3>
+  <pre><code>tail -50 /tmp/openclash.log</code></pre>
+  <p>关键看 <code>using</code> 后面跟的是什么：<code>🎯 全球直连[DIRECT]</code> 表示走直连（国外会失败），<code>🚀 节点选择[节点名]</code> 表示走代理（正常）。</p>
+
+  <h2 id="pitfall">六个坑</h2>
+
+  <h3>1. <code>---</code> 在 YAML 里是文档分隔符</h3>
+  <p>往 <code>openclash_custom_rules.list</code> 加注释时，写成 <code>--- 说明 ---</code> 会让文件截断成两个 YAML 文档，<code>rules:</code> 解析成 <code>nil</code>，规则<strong>静默失效</strong>——不报错，就是不生效。必须用 <code>##</code>。改完这样验证：</p>
+  <pre><code>ruby -ryaml -e 'puts YAML.load_file("/etc/openclash/custom/openclash_custom_rules.list")'</code></pre>
+
+  <h3>2. <code>blocking_ipv6: ::</code> 必须加引号</h3>
+  <p>裸写 <code>::</code> 是 YAML 语法错误，AdGuard 直接起不来，报 <code>mapping values are not allowed in this context</code>。正确写法 <code>blocking_ipv6: "::"</code>。</p>
+
+  <h3>3. 改运行时配置无效</h3>
+  <p><code>/etc/openclash/duoxiaonian.yaml</code> 这类文件每次启动都会从订阅重新生成。直接改会被覆盖，必须改 uci 或 <code>custom/</code> 下的覆写脚本。</p>
+
+  <h3>4. 重启 AdGuard 插件会覆盖它的上游</h3>
+  <p>插件按自己的 <code>dns_mode</code> 重写 <code>upstream_dns</code>，所以在界面里手改的上游不持久。要改就通过插件配置。</p>
+
+  <h3>5. dnsmasq 是隐形污染点</h3>
+  <p>见第 3 节。检查 <code>cat /tmp/resolv.conf.d/resolv.conf.auto</code>，如果里面有 <code>nameserver 10.0.0.1</code> 而 <code>noresolv=0</code>，就是它。</p>
+
+  <h3>6.「测试上游失败」可能是误报</h3>
+  <p>fake-ip 模式下，AdGuard 上游填 <code>7874</code> 必然报 <code>wrong response</code>——clash 返回 <code>198.18.x.x</code> 虚拟地址，AdGuard 认为不是合法 IP。但实际能用。<strong>判断标准是实际解析结果和查询日志，不是这个提示。</strong></p>
+
+  <h2 id="faq">几个常见误解</h2>
+
+  <h3>「拦截率只有 20%，是不是配错了？」</h3>
+  <p>不是。AdGuard 仪表盘的百分比是「拦截数 ÷ 总查询数」。日常流量里绝大多数是正常域名——淘宝、iCloud、微信、各种 CDN——所以 <strong>20–30% 才是健康值</strong>。网页测分（比如 adblock-tester.com）是另一个指标，测的是页面里的广告位被挡掉多少，那个上 90 才算好。</p>
+
+  <h3>「规则越多越好吗？」</h3>
+  <p>不是。我一开始装了 184 万条，结果误伤严重。删掉三个最激进的列表（1Hosts Xtra、HaGeZi Ultimate、CHN AdRules）后剩 90 万条，拦截效果几乎没变，误伤明显减少。重叠的列表不增加覆盖率，只增加误伤概率。</p>
+
+  <h3>「能拦 YouTube 广告吗？」</h3>
+  <p>DNS 层拦不住。YouTube 的插播广告和正片<strong>共用同一个域名和 CDN</strong>（googlevideo.com），DNS 只能看到「你要连 googlevideo.com」，看不出这条流是广告还是正片。要拦只能靠浏览器插件或改版客户端。</p>
+
+  <h3>「为什么能拦 doubleclick 却拦不住某些广告？」</h3>
+  <p>看域名结构。像 <code>ads.pubmatic.com</code> 这种专门的广告域名，规则里一抓一个准。但如果广告和业务<strong>同域名不同路径</strong>（比如 <code>example.com/track</code>），DNS 层完全无能为力——它只能看域名，看不到路径。</p>
+
+  <div class="end">
+    <p>这套配置的价值不在「照抄就能用」，而在那个排查顺序。DNS 的问题之所以难查，是因为症状伪装成别的问题——打不开网页、VPN 断了、某个网站特别慢。养成「逐跳 dig」的习惯，大部分问题五分钟内能定位。</p>
+    <p><a href="../index.html">← 回到首页</a></p>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Elowen</span>
+    <a href="https://github.com/ybx77" target="_blank" rel="noopener">github.com/ybx77</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=null;
+  try{saved=localStorage.getItem("elowen-theme")}catch(e){}
+  var mode=saved||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  root.setAttribute("data-theme",mode);
+  function set(m){
+    root.setAttribute("data-theme",m);
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",m==="dark"?"#13120e":"#f1eee6");
+    try{localStorage.setItem("elowen-theme",m)}catch(e){}
+  }
+  var btn=document.getElementById("themeBtn");
+  if(btn)btn.addEventListener("click",function(){
+    set(root.getAttribute("data-theme")==="dark"?"light":"dark");
+  });
+})();
+</script>
+</body>
+</html>

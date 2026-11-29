@@ -254,6 +254,23 @@ body.lock{overflow:hidden}
   .js [data-reveal]{opacity:1;transform:none}
   .loaded .h1 .mark::after{transform:scaleX(1)}
 }
+
+/* ---------- notes ---------- */
+.posts{border-top:1px solid var(--line)}
+.post-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,42px);align-items:baseline;padding:clamp(20px,3vw,30px) 0;border-bottom:1px solid var(--line);transition:padding-left .3s var(--ease)}
+.post-row:hover{padding-left:12px}
+.post-meta{color:var(--muted);white-space:nowrap}
+.post-body{display:block}
+.post-title{display:block;font-family:var(--display);font-size:clamp(1.18rem,2.1vw,1.5rem);color:var(--ink);transition:color .2s;line-height:1.45}
+.post-row:hover .post-title{color:var(--accent)}
+.post-desc{display:block;color:var(--ink-2);font-size:.94rem;margin-top:8px;max-width:60ch;line-height:1.7}
+.post-arrow{font-size:1rem;color:var(--muted);transition:transform .3s var(--ease),color .2s}
+.post-row:hover .post-arrow{transform:translate(4px,-4px);color:var(--accent)}
+@media(max-width:640px){
+  .post-row{grid-template-columns:1fr auto;gap:6px 14px}
+  .post-meta{grid-column:1/-1}
+  .post-body{grid-column:1/2}
+}
 </style>
 </head>
 <body>
@@ -269,7 +286,8 @@ body.lock{overflow:hidden}
     <nav class="nav" aria-label="Main">
       <a href="#work"><b>01</b><span data-i18n="navWork">项目</span></a>
       <a href="#about"><b>02</b><span data-i18n="navAbout">关于</span></a>
-      <a href="#colophon"><b>03</b><span data-i18n="navSite">本站</span></a>
+      <a href="#notes"><b>03</b><span data-i18n="navNotes">笔记</span></a>
+      <a href="#colophon"><b>04</b><span data-i18n="navSite">本站</span></a>
     </nav>
     <div class="top-ctl">
       <div class="langs" role="group" aria-label="Language">
@@ -337,6 +355,26 @@ body.lock{overflow:hidden}
       </div>
       <div class="index" id="indexList"></div>
       <noscript><p class="noscript">请启用 JavaScript 查看项目列表。</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="shell">
+      <div class="sec-head" data-reveal>
+        <span class="tag" data-i18n="notesTag">03 / NOTES</span>
+        <h2 data-i18n="notesTitle">技术笔记</h2>
+        <p class="sec-desc" data-i18n="notesDesc">配置和排障的过程，写下来免得再踩一遍。</p>
+      </div>
+      <div class="posts" data-reveal>
+        <a class="post-row" href="posts/dns-setup.html">
+          <span class="post-meta mono">2026.11.29 · 网络</span>
+          <span class="post-body">
+            <span class="post-title">OpenClash 与 AdGuard Home 的分层 DNS</span>
+            <span class="post-desc">去广告交给 AdGuard，分流交给 Clash，中间那层 dnsmasq 必须变成纯管道——否则它会绕过代理直接问运营商，把谷歌解析成 Facebook 的 IP。附排查顺序与六个坑。</span>
+          </span>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -451,7 +489,7 @@ var PROJECTS=[
 
 var UI={
 zh:{docLang:"zh-CN",title:"Elowen — 个人博客",
-navWork:"项目",navAbout:"关于",navSite:"本站",
+navWork:"项目",navAbout:"关于",navSite:"本站",navNotes:"笔记",notesTag:"03 / NOTES",notesTitle:"技术笔记",notesDesc:"配置和排障的过程，写下来免得再踩一遍。",notesRead:"阅读全文 →"
 eyebrow:"个人站点 · 独立开发",
 h1:'把复杂，<br>留给<span class="mark">自己</span>。',
 lede:"Elowen 的个人站点。这里收录我做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。它们的共同点很简单——把繁琐藏进后台，把简单留给使用者。",
@@ -480,7 +518,7 @@ detailTag:"技术细节",pointsTitle:"技术要点",stackHead:"技术栈",
 githubBtn:"GitHub 仓库 ↗",liveBtn:"在线访问 ↗",closeLabel:"关闭",
 footerSource:"源码 · github.com/ybx77",rights:"© 2026 Elowen"},
 en:{docLang:"en",title:"Elowen — Personal Site",
-navWork:"Work",navAbout:"About",navSite:"Site",
+navWork:"Work",navAbout:"About",navSite:"Site",navNotes:"Notes",notesTag:"03 / NOTES",notesTitle:"Notes",notesDesc:"Setup and debugging write-ups, so I do not repeat the same mistakes.",notesRead:"Read →"
 eyebrow:"Personal site · Independent developer",
 h1:'All the complexity,<br><span class="mark">quietly</span> removed.',
 lede:"The personal site of Elowen. A small collection of finished, working software: Switch save sync, a quota monitor, a perler-bead pattern generator, and score OCR. The thread is simple — hide the tedious parts, keep the surface calm.",
@@ -509,7 +547,7 @@ detailTag:"Technical detail",pointsTitle:"Key points",stackHead:"Stack",
 githubBtn:"GitHub Repository ↗",liveBtn:"Live Site ↗",closeLabel:"Close",
 footerSource:"Source · github.com/ybx77",rights:"© 2026 Elowen"},
 ja:{docLang:"ja",title:"Elowen — 個人サイト",
-navWork:"プロジェクト",navAbout:"プロフィール",navSite:"サイト",
+navWork:"プロジェクト",navAbout:"プロフィール",navSite:"サイト",navNotes:"ノート",notesTag:"03 / NOTES",notesTitle:"技術ノート",notesDesc:"設定とトラブルシューティングの記録です。",notesRead:"全文を読む →"
 eyebrow:"個人サイト · 個人開発",
 h1:'複雑さは、<br>こちらで<span class="mark">引き受ける</span>。',
 lede:"Elowen の個人サイト。完成して実際に動くソフトウェアだけを載せています：Switch セーブ同期、上限モニター、アイロンビーズ図案、成績 OCR。共通する考えはひとつ——面倒な部分は裏側に、使う人には静かな表面を。",
