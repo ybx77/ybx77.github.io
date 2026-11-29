@@ -52,8 +52,8 @@ html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.3}
 .brand{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--display);font-size:1.45rem}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-6px)}
 .top-ctl{display:flex;align-items:center;gap:14px}
-.theme-btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:100px;transition:color .2s,border-color .2s}
-.theme-btn:hover{color:var(--accent);border-color:var(--accent)}
+.theme-btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);padding:6px 12px;border-radius:100px;transition:color .2s,border-color .2s,background .2s;appearance:none}
+.theme-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 
 .article{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;padding:clamp(46px,8vw,84px) 0 0}
 .head{border-bottom:1px solid var(--line);padding-bottom:clamp(26px,4vw,38px)}
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="../index.html">Elowen<span class="brand-dot"></span></a>
+    <a class="brand" href="../"><span class="brand-dot"></span>elowen</a>
     <div class="top-ctl">
       <a class="theme-btn" href="../index.html">← 首页</a>
       <button class="theme-btn" id="themeBtn" type="button">主题</button>

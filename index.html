@@ -255,7 +255,6 @@ body.lock{overflow:hidden}
   .loaded .h1 .mark::after{transform:scaleX(1)}
 }
 
-/* ---------- notes ---------- */
 .posts{border-top:1px solid var(--line)}
 .post-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,42px);align-items:baseline;padding:clamp(20px,3vw,30px) 0;border-bottom:1px solid var(--line);transition:padding-left .3s var(--ease)}
 .post-row:hover{padding-left:12px}
@@ -285,8 +284,8 @@ body.lock{overflow:hidden}
     <a class="brand" href="#top"><span class="brand-dot"></span>elowen<span class="brand-reg">®</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#work"><b>01</b><span data-i18n="navWork">项目</span></a>
-      <a href="#about"><b>02</b><span data-i18n="navAbout">关于</span></a>
-      <a href="#notes"><b>03</b><span data-i18n="navNotes">笔记</span></a>
+      <a href="#notes"><b>02</b><span data-i18n="navNotes">笔记</span></a>
+      <a href="#about"><b>03</b><span data-i18n="navAbout">关于</span></a>
       <a href="#colophon"><b>04</b><span data-i18n="navSite">本站</span></a>
     </nav>
     <div class="top-ctl">
@@ -361,7 +360,7 @@ body.lock{overflow:hidden}
   <section class="section" id="notes">
     <div class="shell">
       <div class="sec-head" data-reveal>
-        <span class="tag" data-i18n="notesTag">03 / NOTES</span>
+        <span class="tag" data-i18n="notesTag">02 / NOTES</span>
         <h2 data-i18n="notesTitle">技术笔记</h2>
         <p class="sec-desc" data-i18n="notesDesc">配置和排障的过程，写下来免得再踩一遍。</p>
       </div>
@@ -381,7 +380,7 @@ body.lock{overflow:hidden}
   <section class="section" id="about">
     <div class="shell about-grid">
       <div class="about-left" data-reveal>
-        <span class="tag" data-i18n="aboutTag">02 / ABOUT</span>
+        <span class="tag" data-i18n="aboutTag">03 / ABOUT</span>
         <h2 data-i18n="aboutTitle">关于</h2>
       </div>
       <div class="about-right">
@@ -398,7 +397,7 @@ body.lock{overflow:hidden}
   <section class="section" id="colophon">
     <div class="shell about-grid">
       <div class="about-left" data-reveal>
-        <span class="tag" data-i18n="colophonTag">03 / COLOPHON</span>
+        <span class="tag" data-i18n="colophonTag">04 / COLOPHON</span>
         <h2 data-i18n="colophonTitle">本站</h2>
       </div>
       <dl class="colo" id="colophonList" data-reveal></dl>
@@ -489,7 +488,7 @@ var PROJECTS=[
 
 var UI={
 zh:{docLang:"zh-CN",title:"Elowen — 个人博客",
-navWork:"项目",navAbout:"关于",navSite:"本站",navNotes:"笔记",notesTag:"03 / NOTES",notesTitle:"技术笔记",notesDesc:"配置和排障的过程，写下来免得再踩一遍。",notesRead:"阅读全文 →"
+navWork:"项目",navNotes:"笔记",navAbout:"关于",navSite:"本站",notesTag:"02 / NOTES",notesTitle:"技术笔记",notesDesc:"配置和排障的过程，写下来免得再踩一遍。",
 eyebrow:"个人站点 · 独立开发",
 h1:'把复杂，<br>留给<span class="mark">自己</span>。',
 lede:"Elowen 的个人站点。这里收录我做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。它们的共同点很简单——把繁琐藏进后台，把简单留给使用者。",
@@ -500,14 +499,14 @@ clockLabel:"本地时间",placeLabel:"所在",placeValue:"上海 · UTC+8",statu
 scroll:"向下浏览",workTag:"01 / SELECTED WORK",workTitle:"精选项目",workDesc:"四个做完并公开的项目。点击任意一行查看技术细节。",
 filterAll:"全部",filterSystem:"系统与桌面",filterWeb:"网页工具",
 catSystem:"系统 / 桌面",catWeb:"网页",
-aboutTag:"02 / ABOUT",aboutTitle:"关于",
+aboutTag:"03 / ABOUT",aboutTitle:"关于",
 aboutLead:"我做系统工具和网页工具，喜欢在限制里做设计：标准库优先、数据留在本地、做完再发布。这个站点是一张名片，也是一份清单。",
 stackTitle:"常用技术",
 principles:[
 {k:"LESS DEPENDENCY",t:"减少依赖",d:"优先使用标准库与平台原生能力，降低长期维护成本。"},
 {k:"LOCAL FIRST",t:"本地优先",d:"数据优先保存在用户控制的设备与服务器中处理和存储。"},
 {k:"COMPLETE & VERIFIED",t:"完成后再发布",d:"仅收录已完成、可运行并经过验证的项目。"}],
-colophonTag:"03 / COLOPHON",colophonTitle:"本站",
+colophonTag:"04 / COLOPHON",colophonTitle:"本站",
 colophon:[
 {k:"设计 / 开发",v:"Elowen"},
 {k:"字体",v:"Instrument Serif · Noto Serif SC · JetBrains Mono"},
@@ -518,7 +517,7 @@ detailTag:"技术细节",pointsTitle:"技术要点",stackHead:"技术栈",
 githubBtn:"GitHub 仓库 ↗",liveBtn:"在线访问 ↗",closeLabel:"关闭",
 footerSource:"源码 · github.com/ybx77",rights:"© 2026 Elowen"},
 en:{docLang:"en",title:"Elowen — Personal Site",
-navWork:"Work",navAbout:"About",navSite:"Site",navNotes:"Notes",notesTag:"03 / NOTES",notesTitle:"Notes",notesDesc:"Setup and debugging write-ups, so I do not repeat the same mistakes.",notesRead:"Read →"
+navWork:"Work",navNotes:"Notes",navAbout:"About",navSite:"Site",notesTag:"02 / NOTES",notesTitle:"Notes",notesDesc:"Setup and debugging write-ups, so I do not repeat the same mistakes.",
 eyebrow:"Personal site · Independent developer",
 h1:'All the complexity,<br><span class="mark">quietly</span> removed.',
 lede:"The personal site of Elowen. A small collection of finished, working software: Switch save sync, a quota monitor, a perler-bead pattern generator, and score OCR. The thread is simple — hide the tedious parts, keep the surface calm.",
@@ -529,14 +528,14 @@ clockLabel:"Local time",placeLabel:"Based in",placeValue:"Shanghai · UTC+8",sta
 scroll:"Scroll",workTag:"01 / SELECTED WORK",workTitle:"Selected Work",workDesc:"Four finished, public projects. Pick a row for the technical detail.",
 filterAll:"All",filterSystem:"System & Desktop",filterWeb:"Web Tools",
 catSystem:"System / Desktop",catWeb:"Web",
-aboutTag:"02 / ABOUT",aboutTitle:"About",
+aboutTag:"03 / ABOUT",aboutTitle:"About",
 aboutLead:"I build system utilities and web tools, and I like designing inside constraints: standard library first, data stays local, ship only when it is done. This site is a business card and an inventory.",
 stackTitle:"Technologies",
 principles:[
 {k:"LESS DEPENDENCY",t:"Fewer dependencies",d:"Prefer standard libraries and native platform capabilities to reduce long-term maintenance cost."},
 {k:"LOCAL FIRST",t:"Local first",d:"Process and store data on devices and servers under the user's control, wherever possible."},
 {k:"COMPLETE & VERIFIED",t:"Ship only when complete",d:"Only completed, runnable, and verified projects are listed here."}],
-colophonTag:"03 / COLOPHON",colophonTitle:"This Site",
+colophonTag:"04 / COLOPHON",colophonTitle:"This Site",
 colophon:[
 {k:"Design / Code",v:"Elowen"},
 {k:"Type",v:"Instrument Serif · Noto Serif SC · JetBrains Mono"},
@@ -547,7 +546,7 @@ detailTag:"Technical detail",pointsTitle:"Key points",stackHead:"Stack",
 githubBtn:"GitHub Repository ↗",liveBtn:"Live Site ↗",closeLabel:"Close",
 footerSource:"Source · github.com/ybx77",rights:"© 2026 Elowen"},
 ja:{docLang:"ja",title:"Elowen — 個人サイト",
-navWork:"プロジェクト",navAbout:"プロフィール",navSite:"サイト",navNotes:"ノート",notesTag:"03 / NOTES",notesTitle:"技術ノート",notesDesc:"設定とトラブルシューティングの記録です。",notesRead:"全文を読む →"
+navWork:"プロジェクト",navNotes:"ノート",navAbout:"プロフィール",navSite:"サイト",notesTag:"02 / NOTES",notesTitle:"技術ノート",notesDesc:"設定とトラブルシューティングの記録です。",
 eyebrow:"個人サイト · 個人開発",
 h1:'複雑さは、<br>こちらで<span class="mark">引き受ける</span>。',
 lede:"Elowen の個人サイト。完成して実際に動くソフトウェアだけを載せています：Switch セーブ同期、上限モニター、アイロンビーズ図案、成績 OCR。共通する考えはひとつ——面倒な部分は裏側に、使う人には静かな表面を。",
@@ -558,14 +557,14 @@ clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"上海 · UTC+8",statu
 scroll:"スクロール",workTag:"01 / SELECTED WORK",workTitle:"厳選プロジェクト",workDesc:"完成し公開している4つのプロジェクト。行を選ぶと技術詳細を表示します。",
 filterAll:"すべて",filterSystem:"システム・デスクトップ",filterWeb:"Web ツール",
 catSystem:"システム / デスクトップ",catWeb:"Web",
-aboutTag:"02 / ABOUT",aboutTitle:"プロフィール",
+aboutTag:"03 / ABOUT",aboutTitle:"プロフィール",
 aboutLead:"システムツールと Web ツールを作っています。制約の中で設計するのが好きで、標準ライブラリ優先・データはローカルに・完成してから公開、を守っています。このサイトは名刺であり、作業の一覧でもあります。",
 stackTitle:"主な技術",
 principles:[
 {k:"LESS DEPENDENCY",t:"依存を最小限に",d:"標準ライブラリとプラットフォーム標準機能を優先し、長期的な保守コストを抑えます。"},
 {k:"LOCAL FIRST",t:"ローカル優先",d:"データは可能な限り、ユーザーが管理するデバイスとサーバーで処理・保存します。"},
 {k:"COMPLETE & VERIFIED",t:"完成後に公開",d:"完成し、動作確認済みのプロジェクトのみを掲載します。"}],
-colophonTag:"03 / COLOPHON",colophonTitle:"このサイト",
+colophonTag:"04 / COLOPHON",colophonTitle:"このサイト",
 colophon:[
 {k:"デザイン / 開発",v:"Elowen"},
 {k:"書体",v:"Instrument Serif · Noto Serif SC · JetBrains Mono"},
