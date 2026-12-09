@@ -20,6 +20,7 @@
   --ink:#16150f; --ink-2:#3c392e; --muted:#7a7462;
   --line:rgba(22,21,15,.14); --line-2:rgba(22,21,15,.07);
   --accent:#cf4520; --accent-soft:rgba(207,69,32,.1);
+  --ink-pink:#e8267e; --ink-lime:#7fae00; --ink-cyan:#0090ad; --ink-yellow:#d9a400;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
   --display:"Instrument Serif","Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -35,6 +36,7 @@ html[data-theme="dark"]{
   --ink:#efeade; --ink-2:#c7c1b2; --muted:#8d8777;
   --line:rgba(239,234,222,.16); --line-2:rgba(239,234,222,.08);
   --accent:#ff6b3d; --accent-soft:rgba(255,107,61,.085);
+  --ink-pink:#ff5da2; --ink-lime:#b6f500; --ink-cyan:#2ee6ff; --ink-yellow:#ffe600;
   --glass-edge:rgba(239,234,222,.18);
   --glass-hi:rgba(255,255,255,.14);
   --glass-shadow:0 12px 32px -18px rgba(0,0,0,.7);
@@ -66,7 +68,9 @@ html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.3}
 .gb-sep{width:1px;height:20px;background:var(--line);flex:none}
 
 .article{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;padding:clamp(46px,8vw,84px) 0 0}
-.head{border-bottom:1px solid var(--line);padding-bottom:clamp(26px,4vw,38px)}
+.head{position:relative;border-bottom:1px solid var(--line);padding-bottom:clamp(26px,4vw,38px)}
+.head-splat{position:absolute;top:-18px;right:-6px;width:150px;opacity:.6;pointer-events:none;transform:rotate(10deg)}
+@media(max-width:760px){.head-splat{opacity:.35;width:110px}}
 .hd-meta{color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
 h1{
   font-family:var(--display);font-weight:400;
@@ -95,6 +99,12 @@ h2{
 }
 h2:first-of-type{border-top:0;padding-top:0}
 h2[id]{scroll-margin-top:96px}
+/* Ink splat before every heading, colour cycles pink/cyan/lime/yellow */
+h2::before{content:"";display:block;width:30px;height:24px;margin:0 0 12px;background:var(--h2-ink,var(--ink-pink));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.2-.8 7 1 8.2 3.8 1.2 2.8.2 6.4-1.8 8.6-2 2.2-5.4 3.6-8.2 2.8-2.8-.8-5-3-5.4-5.6-.4-2.6.8-5.4 2.8-7 1.4-1.2 2.8-2.2 4.4-2.6Z'/%3E%3Ccircle cx='3.4' cy='17.5' r='1.8'/%3E%3Ccircle cx='20.6' cy='16.5' r='2.1'/%3E%3Ccircle cx='19.5' cy='5.5' r='1.4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.2-.8 7 1 8.2 3.8 1.2 2.8.2 6.4-1.8 8.6-2 2.2-5.4 3.6-8.2 2.8-2.8-.8-5-3-5.4-5.6-.4-2.6.8-5.4 2.8-7 1.4-1.2 2.8-2.2 4.4-2.6Z'/%3E%3Ccircle cx='3.4' cy='17.5' r='1.8'/%3E%3Ccircle cx='20.6' cy='16.5' r='2.1'/%3E%3Ccircle cx='19.5' cy='5.5' r='1.4'/%3E%3C/svg%3E") no-repeat center/contain}
+h2:nth-of-type(4n+1){--h2-ink:var(--ink-pink)}
+h2:nth-of-type(4n+2){--h2-ink:var(--ink-cyan)}
+h2:nth-of-type(4n+3){--h2-ink:var(--ink-lime)}
+h2:nth-of-type(4n+4){--h2-ink:var(--ink-yellow)}
 h3{font-family:var(--sans);font-weight:600;font-size:1rem;margin:1.9em 0 .5em;color:var(--ink)}
 p{margin:1em 0;color:var(--ink-2)}
 ul,ol{margin:1em 0;padding-left:1.4em;color:var(--ink-2)}
@@ -152,6 +162,7 @@ footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
 .foot-in{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
 .foot-in a{transition:color .15s}
 .foot-in a:hover{color:var(--accent)}
+.fresh{color:var(--ink-pink)}
 
 @media(max-width:560px){
   body{font-size:15.5px}
@@ -195,11 +206,18 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
 .acc-content p{color:var(--ink-2);font-size:.92rem;line-height:1.75;padding:0 20px 20px;margin:0}
 /* 代码块复制按钮：悬停时从玻璃块上捏出一颗水滴 */
 pre{position:relative}
+pre::before{content:"";position:absolute;top:0;left:20px;right:64px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--ink-pink),var(--ink-cyan) 45%,var(--ink-lime) 75%,var(--ink-yellow));opacity:.85;pointer-events:none}
 .copy-code{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted);padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--paper) 70%,transparent);border:1px solid var(--glass-edge);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);opacity:0;transform:scale(.85);transition:opacity .25s,transform .35s var(--spring),color .2s,border-color .2s;cursor:pointer}
 pre:hover .copy-code,pre:focus-within .copy-code{opacity:1;transform:scale(1)}
 .copy-code:hover{color:var(--accent);border-color:var(--accent)}
 /* GlassCard (hold): 目录边缘随指针亮起 */
 .toc{position:relative;overflow:hidden}
+.toc>*{position:relative;z-index:1}
+.toc-splat{position:absolute;top:-14px;right:-10px;width:88px;opacity:.55;pointer-events:none;transform:rotate(12deg);z-index:0}
+.toc li:nth-child(4n+1)::marker{color:var(--ink-pink)}
+.toc li:nth-child(4n+2)::marker{color:var(--ink-cyan)}
+.toc li:nth-child(4n+3)::marker{color:var(--ink-lime)}
+.toc li:nth-child(4n+4)::marker{color:var(--ink-yellow)}
 .toc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 70%);opacity:0;transition:opacity .3s}
 .toc:hover::after{opacity:1}
 /* GlassToaster (arrive): 右下角玻璃提示 */
@@ -215,7 +233,7 @@ pre:hover .copy-code,pre:focus-within .copy-code{opacity:1;transform:scale(1)}
 .toast-x{flex:none;width:26px;height:26px;border-radius:50%;color:var(--muted);font-size:.7rem;cursor:pointer}
 .toast-x:hover{color:var(--accent)}
 /* sweepPage (turn): 返回首页前一道颜色波扫过屏幕 */
-.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:var(--accent);clip-path:inset(0 100% 0 0)}
+.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:linear-gradient(105deg,var(--ink-pink),var(--ink-cyan) 55%,var(--ink-lime));clip-path:inset(0 100% 0 0)}
 .sweep.go{animation:sweepIn .5s var(--ease) forwards}
 @keyframes sweepIn{to{clip-path:inset(0 0 0 0)}}
 /* 目录跳转目标短暂高亮 */
@@ -255,10 +273,32 @@ h2.flash{animation:flashBg 2.2s ease;border-radius:8px}
       <span>2026.11.29</span><span>网络</span><span>约 12 分钟</span>
     </div>
     <h1>OpenClash 与 AdGuard Home 的<em>分层 DNS</em></h1>
-    <p class="lede">去广告交给 AdGuard，分流交给 Clash，中间那层 dnsmasq 必须变成纯管道。这套配置我推倒重来了六次，最大的收获不是「怎么配」，而是「怎么查」——DNS 出错时，症状往往长得完全不像 DNS 问题。</p>
+    <p class="lede">去广告交给 AdGuard，分流交给 Clash，中间那层 dnsmasq 必须变成纯管道。这套配置我推倒重来了六次。最后发现重要的不是「怎么配」，是「怎么查」——DNS 出错时，症状往往长得完全不像 DNS 问题。</p>
+<svg class="head-splat" viewBox="0 0 120 110" aria-hidden="true">
+      <g fill="var(--ink-pink)" opacity=".55">
+        <path d="M60 12c16-4 32 3 39 16 7 13 4 29-4 39-8 10-25 15-36 10-11-4-20-16-19-29 1-13 9-32 20-36Z"/>
+        <circle cx="14" cy="76" r="4.5"/><circle cx="104" cy="82" r="6"/><circle cx="108" cy="44" r="3.5"/>
+      </g>
+      <g fill="var(--ink-cyan)" opacity=".5">
+        <circle cx="22" cy="96" r="5"/><circle cx="88" cy="102" r="4"/>
+      </g>
+      <g fill="var(--ink-lime)" opacity=".5">
+        <circle cx="60" cy="100" r="4"/><circle cx="30" cy="40" r="3.5"/>
+      </g>
+      <circle cx="96" cy="18" r="4" fill="var(--ink-yellow)" opacity=".55"/>
+    </svg>
   </div>
 
   <div class="toc">
+    <svg class="toc-splat" viewBox="0 0 120 110" aria-hidden="true">
+      <g fill="var(--ink-pink)" opacity=".55">
+        <path d="M60 12c16-4 32 3 39 16 7 13 4 29-4 39-8 10-25 15-36 10-11-4-20-16-19-29 1-13 9-32 20-36Z"/>
+        <circle cx="14" cy="76" r="4.5"/><circle cx="104" cy="82" r="6"/>
+      </g>
+      <g fill="var(--ink-cyan)" opacity=".5">
+        <circle cx="22" cy="96" r="5"/><circle cx="88" cy="102" r="4"/>
+      </g>
+    </svg>
     <b class="mono">目录</b>
     <div class="toc-search">
       <input id="tocSearch" type="text" autocomplete="off" spellcheck="false" placeholder="在目录中搜索…" aria-label="搜索目录"/>
@@ -438,7 +478,7 @@ dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></c
   </div>
 
   <div class="end">
-    <p>这套配置的价值不在「照抄就能用」，而在那个排查顺序。DNS 的问题之所以难查，是因为症状伪装成别的问题——打不开网页、VPN 断了、某个网站特别慢。养成「逐跳 dig」的习惯，大部分问题五分钟内能定位。</p>
+    <p>照抄这套配置不一定能直接用，有用的是排查顺序。DNS 的问题难查，是因为症状都伪装成别的问题：打不开网页、VPN 断了、某个网站特别慢。按顺序逐跳 dig，大部分问题五分钟内能定位。</p>
     <p><a class="home-btn" href="../index.html">← 回到首页</a></p>
   </div>
 
@@ -448,6 +488,7 @@ dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></c
 <footer>
   <div class="foot-in">
     <span>© 2026 Elowen</span>
+    <span class="fresh">保持新鲜 · Stay Fresh!</span>
     <a href="https://github.com/ybx77" target="_blank" rel="noopener">github.com/ybx77</a>
   </div>
 </footer>

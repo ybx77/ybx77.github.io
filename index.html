@@ -33,6 +33,10 @@
   --line-2:rgba(22,21,15,.07);
   --accent:#cf4520;
   --accent-soft:rgba(207,69,32,.1);
+  --ink-pink:#e8267e;
+  --ink-lime:#7fae00;
+  --ink-cyan:#0090ad;
+  --ink-yellow:#d9a400;
   --shadow:0 30px 70px -40px rgba(22,21,15,.5);
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
   --display:"Instrument Serif","Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
@@ -55,6 +59,10 @@ html[data-theme="dark"]{
   --line-2:rgba(239,234,222,.08);
   --accent:#ff6b3d;
   --accent-soft:rgba(255,107,61,.085);
+  --ink-pink:#ff5da2;
+  --ink-lime:#b6f500;
+  --ink-cyan:#2ee6ff;
+  --ink-yellow:#ffe600;
   --shadow:0 30px 70px -40px rgba(0,0,0,.9);
   --glass-edge:rgba(239,234,222,.18);
   --glass-hi:rgba(255,255,255,.14);
@@ -112,6 +120,13 @@ html[data-theme="dark"] .moon{display:block}
 
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 40px;overflow:hidden}
 .field{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85}
+.hero-splats{position:absolute;top:36px;right:-56px;width:min(560px,82vw);z-index:1;opacity:.55;pointer-events:none;transform:rotate(8deg)}
+.hero-splats-2{position:absolute;bottom:24px;left:-46px;width:min(300px,52vw);z-index:1;opacity:.45;pointer-events:none;transform:rotate(-12deg)}
+html[data-theme="dark"] .hero-splats{opacity:.65}
+html[data-theme="dark"] .hero-splats-2{opacity:.55}
+@media(max-width:760px){.hero-splats{opacity:.32;right:-120px}.hero-splats-2{opacity:.28;left:-90px}}
+.about-extra{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:.92rem;color:var(--ink-2)}
+.about-extra .squid{color:var(--ink-pink);display:inline-flex;flex:none}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;min-height:calc(100svh - 160px);justify-content:center}
 .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
@@ -120,7 +135,7 @@ html[lang="ja"] .h1{max-width:15em;letter-spacing:-.02em}
 html[lang="en"] .h1{letter-spacing:-.035em}
 @media(max-width:480px){html[lang="ja"] .h1{font-size:2.1rem;line-height:1.18}}
 .mark{position:relative;display:inline-block;white-space:nowrap;padding:0 .04em}
-.mark::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.035em;height:.125em;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .55s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C37 3 66 13 100 8s58-4 97 2' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C37 3 66 13 100 8s58-4 97 2' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.mark::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.035em;height:.125em;background:var(--ink-pink);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .55s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C37 3 66 13 100 8s58-4 97 2' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C37 3 66 13 100 8s58-4 97 2' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
 .js .h1 .mark::after{transform:scaleX(0)}
 .loaded .h1 .mark::after{transform:scaleX(1)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.55fr);gap:clamp(30px,6vw,90px);align-items:end;margin-top:clamp(34px,6vh,64px)}
@@ -140,6 +155,10 @@ html[lang="en"] .h1{letter-spacing:-.035em}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-soft);animation:pulse 2.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .now-card p{font-size:.9rem;line-height:1.75;color:var(--ink-2);margin:14px 0 18px}
+.now-card .card-head,.now-card p,.now-card .now-list{position:relative;z-index:1}
+.now-splat{position:absolute;top:-16px;right:-12px;width:96px;opacity:.55;pointer-events:none;transform:rotate(10deg);z-index:0}
+.now-play{display:flex;align-items:center;gap:6px}
+.now-squid{color:var(--ink-pink);flex:none}
 .now-list{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:14px}
 .now-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .now-list dt{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
@@ -159,14 +178,27 @@ html[lang="en"] .h1{letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
 .section{padding:clamp(74px,11vw,140px) 0;border-top:1px solid var(--line)}
+/* Ink splat dividers between sections */
+.splat-div{display:flex;justify-content:center;margin-bottom:clamp(30px,4vw,52px)}
+.splat-div svg{width:min(260px,62vw);height:auto;opacity:.9}
 .sec-head{max-width:760px}
 .tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.tag::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%}
+.tag::before{content:"";flex:none;width:20px;height:20px;background:var(--tag-ink,var(--accent));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.2-.8 7 1 8.2 3.8 1.2 2.8.2 6.4-1.8 8.6-2 2.2-5.4 3.6-8.2 2.8-2.8-.8-5-3-5.4-5.6-.4-2.6.8-5.4 2.8-7 1.4-1.2 2.8-2.2 4.4-2.6Z'/%3E%3Ccircle cx='3.4' cy='17.5' r='1.8'/%3E%3Ccircle cx='20.6' cy='16.5' r='2.1'/%3E%3Ccircle cx='19.5' cy='5.5' r='1.4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.2-.8 7 1 8.2 3.8 1.2 2.8.2 6.4-1.8 8.6-2 2.2-5.4 3.6-8.2 2.8-2.8-.8-5-3-5.4-5.6-.4-2.6.8-5.4 2.8-7 1.4-1.2 2.8-2.2 4.4-2.6Z'/%3E%3Ccircle cx='3.4' cy='17.5' r='1.8'/%3E%3Ccircle cx='20.6' cy='16.5' r='2.1'/%3E%3Ccircle cx='19.5' cy='5.5' r='1.4'/%3E%3C/svg%3E") no-repeat center/contain}
+#work .tag{--tag-ink:var(--ink-pink)}
+#notes .tag{--tag-ink:var(--ink-lime)}
+#about .tag{--tag-ink:var(--ink-cyan)}
+#colophon .tag{--tag-ink:var(--ink-yellow)}
 h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:18px 0 0}
 .sec-desc{margin-top:16px;color:var(--muted);font-size:.95rem;max-width:52ch}
 .filters{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:44px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .filter-group{position:relative;display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--paper) 45%,transparent);border:1px solid var(--glass-edge);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi)}
-.filter-lens{position:absolute;top:4px;bottom:4px;left:4px;width:60px;border-radius:999px;background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--glass-edge);box-shadow:0 6px 18px -8px rgba(22,21,15,.35),inset 0 1px 0 var(--glass-hi);transition:left .5s var(--spring),width .5s var(--spring);pointer-events:none}
+.filter-lens{position:absolute;top:4px;bottom:4px;left:4px;width:60px;border-radius:999px;background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--glass-edge);box-shadow:0 6px 18px -8px rgba(22,21,15,.35),inset 0 1px 0 var(--glass-hi);transition:left .5s var(--spring),width .5s var(--spring),background .3s,border-color .3s;pointer-events:none}
+.filter-lens[data-ink="all"]{background:color-mix(in srgb,var(--ink-pink) 22%,var(--paper) 78%);border-color:color-mix(in srgb,var(--ink-pink) 45%,var(--glass-edge))}
+.filter-lens[data-ink="system"]{background:color-mix(in srgb,var(--ink-cyan) 20%,var(--paper) 80%);border-color:color-mix(in srgb,var(--ink-cyan) 45%,var(--glass-edge))}
+.filter-lens[data-ink="web"]{background:color-mix(in srgb,var(--ink-lime) 22%,var(--paper) 78%);border-color:color-mix(in srgb,var(--ink-lime) 45%,var(--glass-edge))}
+.fbtn.on[data-filter="all"]{color:var(--ink-pink)}
+.fbtn.on[data-filter="system"]{color:var(--ink-cyan)}
+.fbtn.on[data-filter="web"]{color:var(--ink-lime)}
 .fbtn{position:relative;z-index:1;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 16px;border-radius:999px;transition:color .2s}
 .fbtn:hover{color:var(--ink)}
 .fbtn.on{color:var(--ink)}
@@ -181,6 +213,9 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem)
 .row:hover .row-t{color:var(--accent)}
 .row-s{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.06em;margin-top:5px}
 .row-c,.row-y{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.06em}
+.row-c::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.row.cat-system .row-c::before{background:var(--ink-cyan)}
+.row.cat-web .row-c::before{background:var(--ink-lime)}
 .row-a{font-family:var(--mono);font-size:.9rem;color:var(--muted);justify-self:end;transition:transform .3s var(--ease),color .3s}
 .row:hover .row-a{transform:translate(3px,-3px);color:var(--accent)}
 @media(max-width:760px){.row{grid-template-columns:38px minmax(0,1fr) 24px;gap:12px}.row-c,.row-y{display:none}.row:hover{transform:none}}
@@ -195,6 +230,10 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem)
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;background:color-mix(in srgb,var(--paper) 50%,transparent);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border:1px solid var(--glass-edge);border-radius:999px;padding:7px 14px;color:var(--ink-2);box-shadow:inset 0 1px 0 var(--glass-hi);transition:border-color .25s,color .25s,background .25s,transform .35s var(--spring)}
 .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.chip:nth-child(4n+1):hover{border-color:var(--ink-pink);color:var(--ink-pink);background:color-mix(in srgb,var(--ink-pink) 10%,transparent)}
+.chip:nth-child(4n+2):hover{border-color:var(--ink-cyan);color:var(--ink-cyan);background:color-mix(in srgb,var(--ink-cyan) 10%,transparent)}
+.chip:nth-child(4n+3):hover{border-color:var(--ink-lime);color:var(--ink-lime);background:color-mix(in srgb,var(--ink-lime) 12%,transparent)}
+.chip:nth-child(4n+4):hover{border-color:var(--ink-yellow);color:var(--ink-yellow);background:color-mix(in srgb,var(--ink-yellow) 10%,transparent)}
 .colo{border-top:1px solid var(--line)}
 .colo>div{display:grid;grid-template-columns:minmax(110px,.4fr) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .colo dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -210,6 +249,7 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem)
 .foot-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
 .foot-meta a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .foot-meta a:hover{color:var(--accent);border-color:var(--accent)}
+.fresh{color:var(--ink-pink)}
 
 .preview{position:fixed;z-index:900;width:252px;background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-edge);border-radius:16px;box-shadow:0 24px 48px -20px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi);padding:12px;pointer-events:none;opacity:0;transform:translate(-50%,-104%) rotate(-2.5deg) scale(.96);transition:opacity .22s,transform .22s var(--ease);color:var(--ink)}
 .preview.show{opacity:1;transform:translate(-50%,-104%) rotate(-2.5deg) scale(1)}
@@ -303,17 +343,23 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
 .droplet:nth-child(3){animation-delay:.14s}
 .droplet:hover{color:var(--accent);border-color:var(--accent)}
 .droplet.on{color:#fff;background:var(--accent);border-color:transparent}
+.droplet[data-layer="projects"].on{background:var(--ink-pink)}
+.droplet[data-layer="notes"].on{background:var(--ink-lime)}
+.droplet[data-layer="sections"].on{background:var(--ink-cyan)}
 @keyframes dropIn{from{opacity:0;transform:translateY(-8px) scale(.6)}to{opacity:1;transform:none}}
 .search-results{position:absolute;left:0;right:0;top:calc(100% + 12px);z-index:60;overflow:hidden;border-radius:18px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 28px 56px -20px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi);animation:dropIn .35s var(--spring)}
 .sr-row{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line-2);transition:background .2s}
 .sr-row:last-child{border-bottom:0}
 .sr-row:hover{background:color-mix(in srgb,var(--paper) 55%,transparent)}
 .sr-layer{flex:none;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);width:44px}
+.sr-row[data-layer="projects"] .sr-layer{color:var(--ink-pink)}
+.sr-row[data-layer="notes"] .sr-layer{color:var(--ink-lime)}
+.sr-row[data-layer="sections"] .sr-layer{color:var(--ink-cyan)}
 .sr-t{font-size:.94rem;font-weight:600}
 .sr-d{display:block;font-size:.82rem;color:var(--muted);font-weight:400;margin-top:2px}
 .sr-empty{padding:16px 18px;color:var(--muted);font-size:.9rem}
 /* GlassBadge (flow): 精选项目上的流动文字徽章 */
-.badge-flow{position:absolute;top:-11px;right:16px;z-index:2;display:inline-flex;align-items:center;overflow:hidden;width:88px;height:22px;border-radius:999px;background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(207,69,32,.7)}
+.badge-flow{position:absolute;top:-11px;right:16px;z-index:2;display:inline-flex;align-items:center;overflow:hidden;width:88px;height:22px;border-radius:999px;background:var(--ink-pink);color:#fff;box-shadow:0 8px 18px -8px rgba(232,38,126,.55)}
 .badge-flow-in{display:inline-flex;white-space:nowrap;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;animation:badgeFlow 5s linear infinite}
 .badge-flow-in span{padding-right:6px}
 .row:hover .badge-flow-in{animation-duration:2.2s}
@@ -351,7 +397,7 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
 .toast-x{flex:none;width:26px;height:26px;border-radius:50%;color:var(--muted);font-size:.7rem}
 .toast-x:hover{color:var(--accent)}
 /* sweepPage (turn): 跳转文章前一道颜色波扫过屏幕 */
-.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:var(--accent);clip-path:inset(0 100% 0 0)}
+.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:linear-gradient(105deg,var(--ink-pink),var(--ink-cyan) 55%,var(--ink-lime));clip-path:inset(0 100% 0 0)}
 .sweep.go{animation:sweepIn .5s var(--ease) forwards}
 @keyframes sweepIn{to{clip-path:inset(0 0 0 0)}}
 </style>
@@ -393,24 +439,55 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
 <main id="main">
   <section class="hero" id="hero">
     <canvas class="field" id="field" aria-hidden="true"></canvas>
+<svg class="hero-splats" viewBox="0 0 560 420" aria-hidden="true">
+      <g fill="var(--ink-pink)" opacity=".55">
+        <path d="M150 40c30-8 60 5 72 28 12 23 8 52-8 70-16 18-44 26-66 18-22-8-36-28-34-50 2-22 16-60 36-66Z"/>
+        <circle cx="70" cy="140" r="8"/><circle cx="240" cy="150" r="10"/><circle cx="258" cy="90" r="6"/><circle cx="110" cy="20" r="5"/>
+      </g>
+      <g fill="var(--ink-lime)" opacity=".5">
+        <path d="M400 190c24-6 48 4 58 22 10 18 6 42-6 56-12 14-36 22-54 15-18-7-30-24-28-42 2-18 12-46 30-51Z"/>
+        <circle cx="330" cy="280" r="7"/><circle cx="470" cy="290" r="9"/><circle cx="480" cy="230" r="5"/>
+      </g>
+      <g fill="var(--ink-cyan)" opacity=".5">
+        <path d="M270 320c18-5 36 3 44 18 8 15 5 33-5 44-10 11-28 17-41 12-13-5-23-18-22-32 1-14 10-38 24-42Z"/>
+        <circle cx="220" cy="380" r="6"/><circle cx="340" cy="390" r="8"/>
+      </g>
+      <g fill="var(--ink-yellow)" opacity=".5">
+        <path d="M470 60c16-4 32 3 39 15 7 12 5 27-3 36-8 9-24 14-35 10-11-4-19-15-18-26 1-11 8-31 17-35Z"/>
+        <circle cx="520" cy="140" r="5"/><circle cx="430" cy="130" r="4"/>
+      </g>
+    </svg>
+    <svg class="hero-splats-2" viewBox="0 0 300 220" aria-hidden="true">
+      <g fill="var(--ink-cyan)" opacity=".55">
+        <path d="M80 40c20-5 40 4 48 18 8 14 5 34-5 45-10 11-29 17-43 12-14-5-24-18-23-32 1-14 9-38 23-43Z"/>
+        <circle cx="30" cy="120" r="5"/><circle cx="140" cy="140" r="6"/>
+      </g>
+      <g fill="var(--ink-yellow)" opacity=".5">
+        <path d="M210 130c16-4 32 3 38 15 6 12 4 26-4 34-8 8-22 13-32 9-10-4-17-14-16-24 1-10 7-30 14-34Z"/>
+        <circle cx="180" cy="190" r="4"/><circle cx="260" cy="180" r="5"/>
+      </g>
+      <circle cx="250" cy="60" r="6" fill="var(--ink-pink)" opacity=".55"/>
+    </svg>
     <div class="shell hero-in">
       <p class="eyebrow" data-i18n="eyebrow">个人站点 · 独立开发</p>
-      <h1 class="h1" data-i18n="h1">把复杂，<br>留给<span class="mark">自己</span>。</h1>
+      <h1 class="h1" data-i18n="h1">涂满<span class="mark">全场</span>。</h1>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="lede" data-i18n="lede">Elowen 的个人站点。这里收录我做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。它们的共同点很简单——把繁琐藏进后台，把简单留给使用者。</p>
+          <p class="lede" data-i18n="lede">Elowen 的个人站点。四个做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。麻烦的都在后台，你看到的尽量简单。</p>
           <div class="hero-cta">
             <a class="btn" href="#work"><span data-i18n="ctaWork">查看项目</span><span class="btn-arrow">↘</span></a>
             <a class="textlink" href="https://github.com/ybx77" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
         <aside class="now-card">
+          <svg class="now-splat" viewBox="0 0 120 110" aria-hidden="true"><g fill="var(--ink-pink)" opacity=".55"><path d="M60 12c16-4 32 3 39 16 7 13 4 29-4 39-8 10-25 15-36 10-11-4-20-16-19-29 1-13 9-32 20-36Z"/><circle cx="14" cy="76" r="4.5"/><circle cx="104" cy="82" r="6"/></g><g fill="var(--ink-cyan)" opacity=".5"><circle cx="22" cy="96" r="5"/><circle cx="88" cy="102" r="4"/></g></svg>
           <div class="card-head"><span class="dot"></span><span data-i18n="nowTitle">NOW / 现在</span></div>
-          <p data-i18n="nowText">正在维护 4 个公开项目，并把它们一个个打磨到顺手。</p>
+          <p data-i18n="nowText">4 个公开项目，还在维护。坏了就修，有空就改。</p>
           <dl class="now-list">
             <div><dt data-i18n="clockLabel">本地时间</dt><dd id="clock">--:--</dd></div>
             <div><dt data-i18n="placeLabel">所在</dt><dd data-i18n="placeValue">上海 · UTC+8</dd></div>
-            <div><dt data-i18n="statusLabel">状态</dt><dd data-i18n="statusValue">持续更新</dd></div>
+            <div><dt data-i18n="statusLabel">状态</dt><dd data-i18n="statusValue">不定期更新</dd></div>
+            <div><dt data-i18n="playLabel">游戏</dt><dd class="now-play"><svg class="now-squid" viewBox="0 0 40 36" width="15" height="14" aria-hidden="true"><path d="M20 2C11 2 5 9 5 17c0 4 1 7.5 3.5 10L7 32l5-3.5L13.5 32 18 28.5 20 32l2-3.5L26.5 32 28 28.5 33 32l-1.5-5C34 24.5 35 21 35 17 35 9 29 2 20 2Z" fill="currentColor"/><ellipse cx="14" cy="15" rx="3" ry="4.2" fill="#fff"/><ellipse cx="26" cy="15" rx="3" ry="4.2" fill="#fff"/><ellipse cx="14.8" cy="15.8" rx="1.4" ry="2.1" fill="#16150f"/><ellipse cx="26.8" cy="15.8" rx="1.4" ry="2.1" fill="#16150f"/></svg><span data-i18n="playValue">斯普拉遁 3</span></dd></div>
           </dl>
         </aside>
       </div>
@@ -447,7 +524,7 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
       </div>
       <div class="filters" data-reveal>
         <div class="filter-group" role="group" aria-label="Filter">
-          <span class="filter-lens" id="filterLens" aria-hidden="true"></span>
+          <span class="filter-lens" id="filterLens" data-ink="all" aria-hidden="true"></span>
           <button class="fbtn on" data-filter="all" aria-pressed="true" data-i18n="filterAll">全部</button>
           <button class="fbtn" data-filter="system" aria-pressed="false" data-i18n="filterSystem">系统与桌面</button>
           <button class="fbtn" data-filter="web" aria-pressed="false" data-i18n="filterWeb">网页工具</button>
@@ -460,6 +537,7 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
   </section>
 
   <section class="section" id="notes">
+    <div class="splat-div" aria-hidden="true"><svg viewBox="0 0 260 36"><g fill="var(--ink-pink)" opacity=".8"><path d="M40 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="16" cy="12" r="2.5"/><circle cx="62" cy="26" r="3"/></g><g fill="var(--ink-lime)" opacity=".75"><path d="M130 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="106" cy="26" r="2.5"/><circle cx="154" cy="10" r="2.5"/></g><g fill="var(--ink-cyan)" opacity=".8"><path d="M220 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="196" cy="12" r="2"/><circle cx="244" cy="26" r="3"/></g><g fill="var(--ink-yellow)" opacity=".8"><circle cx="84" cy="16" r="2.5"/><circle cx="172" cy="24" r="2"/></g></svg></div>
     <div class="shell">
       <div class="sec-head" data-reveal>
         <span class="tag" data-i18n="notesTag">02 / NOTES</span>
@@ -480,14 +558,16 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
   </section>
 
   <section class="section" id="about">
+    <div class="splat-div" aria-hidden="true"><svg viewBox="0 0 260 36"><g fill="var(--ink-pink)" opacity=".8"><path d="M40 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="16" cy="12" r="2.5"/><circle cx="62" cy="26" r="3"/></g><g fill="var(--ink-lime)" opacity=".75"><path d="M130 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="106" cy="26" r="2.5"/><circle cx="154" cy="10" r="2.5"/></g><g fill="var(--ink-cyan)" opacity=".8"><path d="M220 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="196" cy="12" r="2"/><circle cx="244" cy="26" r="3"/></g><g fill="var(--ink-yellow)" opacity=".8"><circle cx="84" cy="16" r="2.5"/><circle cx="172" cy="24" r="2"/></g></svg></div>
     <div class="shell about-grid">
       <div class="about-left" data-reveal>
         <span class="tag" data-i18n="aboutTag">03 / ABOUT</span>
         <h2 data-i18n="aboutTitle">关于</h2>
       </div>
       <div class="about-right">
-        <p class="about-lead" data-reveal data-i18n="aboutLead">我做系统工具和网页工具，喜欢在限制里做设计：标准库优先、数据留在本地、做完再发布。这个站点是一张名片，也是一份清单。</p>
+        <p class="about-lead" data-reveal data-i18n="aboutLead">我做系统工具和网页工具。写代码有几个习惯：能用标准库就不用第三方，数据尽量留在本地，做完能跑了再公开。这个站就是把做完的东西摆出来。</p>
         <div class="principles" id="principles"></div>
+        <p class="about-extra" data-reveal><span class="squid" aria-hidden="true"><svg viewBox="0 0 40 36" width="22" height="20"><path d="M20 2C11 2 5 9 5 17c0 4 1 7.5 3.5 10L7 32l5-3.5L13.5 32 18 28.5 20 32l2-3.5L26.5 32 28 28.5 33 32l-1.5-5C34 24.5 35 21 35 17 35 9 29 2 20 2Z" fill="currentColor"/><ellipse cx="14" cy="15" rx="3" ry="4.2" fill="#fff"/><ellipse cx="26" cy="15" rx="3" ry="4.2" fill="#fff"/><ellipse cx="14.8" cy="15.8" rx="1.4" ry="2.1" fill="#16150f"/><ellipse cx="26.8" cy="15.8" rx="1.4" ry="2.1" fill="#16150f"/></svg></span><span data-i18n="aboutExtra">平时玩斯普拉遁 3。</span></p>
         <div class="stack" data-reveal>
           <h3 class="mini" data-i18n="stackTitle">常用技术</h3>
           <div class="chips" id="stackChips"></div>
@@ -497,6 +577,7 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
   </section>
 
   <section class="section" id="colophon">
+    <div class="splat-div" aria-hidden="true"><svg viewBox="0 0 260 36"><g fill="var(--ink-pink)" opacity=".8"><path d="M40 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="16" cy="12" r="2.5"/><circle cx="62" cy="26" r="3"/></g><g fill="var(--ink-lime)" opacity=".75"><path d="M130 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="106" cy="26" r="2.5"/><circle cx="154" cy="10" r="2.5"/></g><g fill="var(--ink-cyan)" opacity=".8"><path d="M220 8c7-2 14 1 16 7 2 6-1 12-6 15-5 3-12 3-16 0-4-3-7-9-6-13 1-4 5-7 12-9Z"/><circle cx="196" cy="12" r="2"/><circle cx="244" cy="26" r="3"/></g><g fill="var(--ink-yellow)" opacity=".8"><circle cx="84" cy="16" r="2.5"/><circle cx="172" cy="24" r="2"/></g></svg></div>
     <div class="shell about-grid">
       <div class="about-left" data-reveal>
         <span class="tag" data-i18n="colophonTag">04 / COLOPHON</span>
@@ -513,6 +594,7 @@ html[data-theme="dark"] .sw-knob{background:#f4f1e8}
       <div class="foot-word" aria-hidden="true">elowen<span>.</span></div>
       <div class="foot-meta">
         <a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener" data-i18n="footerSource">源码 · github.com/ybx77</a>
+        <span class="fresh" data-i18n="fresh">保持新鲜。</span>
         <span><span data-i18n="clockLabel">本地时间</span> <span id="footClock">--:--</span></span>
         <span data-i18n="rights">© 2026 Elowen</span>
       </div>
@@ -595,23 +677,24 @@ var UI={
 zh:{docLang:"zh-CN",title:"Elowen — 个人博客",
 navWork:"项目",navNotes:"笔记",navAbout:"关于",navSite:"本站",notesTag:"02 / NOTES",notesTitle:"技术笔记",notesDesc:"配置和排障的过程，写下来免得再踩一遍。",
 eyebrow:"个人站点 · 独立开发",
-h1:'把复杂，<br>留给<span class="mark">自己</span>。',
-lede:"Elowen 的个人站点。这里收录我做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。它们的共同点很简单——把繁琐藏进后台，把简单留给使用者。",
+h1:'涂满<span class="mark">全场</span>。',
+lede:"Elowen 的个人站点。四个做完、能跑的软件：Switch 存档同步、额度监控、拼豆图纸、成绩 OCR。麻烦的都在后台，你看到的尽量简单。",
 ctaWork:"查看项目",
 nowTitle:"NOW / 现在",
-nowText:"正在维护 4 个公开项目，并把它们一个个打磨到顺手。",
-clockLabel:"本地时间",placeLabel:"所在",placeValue:"上海 · UTC+8",statusLabel:"状态",statusValue:"持续更新",
+nowText:"4 个公开项目，还在维护。坏了就修，有空就改。",
+clockLabel:"本地时间",placeLabel:"所在",placeValue:"上海 · UTC+8",statusLabel:"状态",statusValue:"不定期更新",playLabel:"游戏",playValue:"斯普拉遁 3",
 scroll:"向下浏览",workTag:"01 / SELECTED WORK",workTitle:"精选项目",workDesc:"四个做完并公开的项目。点击任意一行查看技术细节。",
 filterAll:"全部",filterSystem:"系统与桌面",filterWeb:"网页工具",
 searchPh:"搜索项目、笔记、章节…",searchEmpty:"没有找到匹配的结果",copyLink:"复制链接",copied:"链接已复制",
 catSystem:"系统 / 桌面",catWeb:"网页",
 aboutTag:"03 / ABOUT",aboutTitle:"关于",
-aboutLead:"我做系统工具和网页工具，喜欢在限制里做设计：标准库优先、数据留在本地、做完再发布。这个站点是一张名片，也是一份清单。",
+aboutLead:"我做系统工具和网页工具。写代码有几个习惯：能用标准库就不用第三方，数据尽量留在本地，做完能跑了再公开。这个站就是把做完的东西摆出来。",
+  aboutExtra:"平时玩斯普拉遁 3。",
 stackTitle:"常用技术",
 principles:[
-{k:"LESS DEPENDENCY",t:"减少依赖",d:"优先使用标准库与平台原生能力，降低长期维护成本。"},
-{k:"LOCAL FIRST",t:"本地优先",d:"数据优先保存在用户控制的设备与服务器中处理和存储。"},
-{k:"COMPLETE & VERIFIED",t:"完成后再发布",d:"仅收录已完成、可运行并经过验证的项目。"}],
+{k:"LESS DEPENDENCY",t:"减少依赖",d:"能用标准库解决的，就不引第三方包。东西越少，以后越好修。"},
+{k:"LOCAL FIRST",t:"本地优先",d:"数据留在你自己的设备和服务器上，不往外送。"},
+{k:"COMPLETE & VERIFIED",t:"完成后再发布",d:"没跑起来、没验证过的，不往上放。"}],
 colophonTag:"04 / COLOPHON",colophonTitle:"本站",
 colophon:[
 {k:"设计 / 开发",v:"Elowen"},
@@ -621,27 +704,28 @@ colophon:[
 {k:"源码",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"技术细节",pointsTitle:"技术要点",stackHead:"技术栈",
 githubBtn:"GitHub 仓库 ↗",liveBtn:"在线访问 ↗",closeLabel:"关闭",
-footerSource:"源码 · github.com/ybx77",rights:"© 2026 Elowen"},
+footerSource:"源码 · github.com/ybx77",fresh:"保持新鲜。",rights:"© 2026 Elowen"},
 en:{docLang:"en",title:"Elowen — Personal Site",
 navWork:"Work",navNotes:"Notes",navAbout:"About",navSite:"Site",notesTag:"02 / NOTES",notesTitle:"Notes",notesDesc:"Setup and debugging write-ups, so I do not repeat the same mistakes.",
 eyebrow:"Personal site · Independent developer",
-h1:'All the complexity,<br><span class="mark">quietly</span> removed.',
-lede:"The personal site of Elowen. A small collection of finished, working software: Switch save sync, a quota monitor, a perler-bead pattern generator, and score OCR. The thread is simple — hide the tedious parts, keep the surface calm.",
+h1:'Cover it all<br>in <span class="mark">ink</span>.',
+lede:"Elowen's personal site. Four finished, working tools: Switch save sync, a quota monitor, a perler-bead pattern generator, and score OCR. The messy parts stay in the background; what you see should stay simple.",
 ctaWork:"View work",
 nowTitle:"NOW",
-nowText:"Maintaining four public projects, polishing each one until it feels effortless.",
-clockLabel:"Local time",placeLabel:"Based in",placeValue:"Shanghai · UTC+8",statusLabel:"Status",statusValue:"Always shipping",
+nowText:"Four public projects, still maintained. Fixed when broken, tweaked when there's time.",
+clockLabel:"Local time",placeLabel:"Based in",placeValue:"Shanghai · UTC+8",statusLabel:"Status",statusValue:"Updated when there's time",playLabel:"Game",playValue:"Splatoon 3",
 scroll:"Scroll",workTag:"01 / SELECTED WORK",workTitle:"Selected Work",workDesc:"Four finished, public projects. Pick a row for the technical detail.",
 filterAll:"All",filterSystem:"System & Desktop",filterWeb:"Web Tools",
 searchPh:"Search projects, notes, sections…",searchEmpty:"No matches found",copyLink:"Copy link",copied:"Link copied",
 catSystem:"System / Desktop",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"About",
-aboutLead:"I build system utilities and web tools, and I like designing inside constraints: standard library first, data stays local, ship only when it is done. This site is a business card and an inventory.",
+aboutLead:"I build system utilities and web tools. A few habits: standard library over third-party when I can, data stays local when I can, and nothing goes public until it actually runs. This site is just the finished stuff, laid out.",
+  aboutExtra:"Plays Splatoon 3 on the side.",
 stackTitle:"Technologies",
 principles:[
-{k:"LESS DEPENDENCY",t:"Fewer dependencies",d:"Prefer standard libraries and native platform capabilities to reduce long-term maintenance cost."},
-{k:"LOCAL FIRST",t:"Local first",d:"Process and store data on devices and servers under the user's control, wherever possible."},
-{k:"COMPLETE & VERIFIED",t:"Ship only when complete",d:"Only completed, runnable, and verified projects are listed here."}],
+{k:"LESS DEPENDENCY",t:"Fewer dependencies",d:"If the standard library can do it, no third-party package. Fewer moving parts, fewer things to fix later."},
+{k:"LOCAL FIRST",t:"Local first",d:"Data stays on your own devices and server. It doesn't get sent elsewhere."},
+{k:"COMPLETE & VERIFIED",t:"Ship only when complete",d:"Nothing here is a half-finished demo. If it doesn't run, it doesn't get listed."}],
 colophonTag:"04 / COLOPHON",colophonTitle:"This Site",
 colophon:[
 {k:"Design / Code",v:"Elowen"},
@@ -651,27 +735,28 @@ colophon:[
 {k:"Source",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"Technical detail",pointsTitle:"Key points",stackHead:"Stack",
 githubBtn:"GitHub Repository ↗",liveBtn:"Live Site ↗",closeLabel:"Close",
-footerSource:"Source · github.com/ybx77",rights:"© 2026 Elowen"},
+footerSource:"Source · github.com/ybx77",fresh:"Stay Fresh!",rights:"© 2026 Elowen"},
 ja:{docLang:"ja",title:"Elowen — 個人サイト",
 navWork:"プロジェクト",navNotes:"ノート",navAbout:"プロフィール",navSite:"サイト",notesTag:"02 / NOTES",notesTitle:"技術ノート",notesDesc:"設定とトラブルシューティングの記録です。",
 eyebrow:"個人サイト · 個人開発",
-h1:'複雑さは、<br>こちらで<span class="mark">引き受ける</span>。',
-lede:"Elowen の個人サイト。完成して実際に動くソフトウェアだけを載せています：Switch セーブ同期、上限モニター、アイロンビーズ図案、成績 OCR。共通する考えはひとつ——面倒な部分は裏側に、使う人には静かな表面を。",
+h1:'全部<br><span class="mark">塗りつぶす</span>。',
+lede:"Elowen の個人サイト。完成して動くものだけ：Switch セーブ同期、上限モニター、アイロンビーズ図案、成績 OCR。面倒な部分は裏側に、使う側はできるだけシンプルに。",
 ctaWork:"作品を見る",
 nowTitle:"NOW / 現在",
-nowText:"公開中の4つのプロジェクトを保守しながら、ひとつずつ手に馴染むまで磨いています。",
-clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"上海 · UTC+8",statusLabel:"状況",statusValue:"継続更新",
+nowText:"公開中の4プロジェクトを保守しています。壊れたら直して、時間があったら改良。",
+clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"上海 · UTC+8",statusLabel:"状況",statusValue:"不定期更新",playLabel:"ゲーム",playValue:"スプラトゥーン3",
 scroll:"スクロール",workTag:"01 / SELECTED WORK",workTitle:"厳選プロジェクト",workDesc:"完成し公開している4つのプロジェクト。行を選ぶと技術詳細を表示します。",
 filterAll:"すべて",filterSystem:"システム・デスクトップ",filterWeb:"Web ツール",
 searchPh:"プロジェクト・ノート・章を検索…",searchEmpty:"一致する結果がありません",copyLink:"リンクをコピー",copied:"リンクをコピーしました",
 catSystem:"システム / デスクトップ",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"プロフィール",
-aboutLead:"システムツールと Web ツールを作っています。制約の中で設計するのが好きで、標準ライブラリ優先・データはローカルに・完成してから公開、を守っています。このサイトは名刺であり、作業の一覧でもあります。",
+aboutLead:"システムツールと Web ツールを作っています。決めごとは三つ。標準ライブラリを優先すること、データはローカルに置くこと、動くものだけ公開すること。このサイトは、完成したものを並べた場所です。",
+  aboutExtra:"スプラトゥーン3もやります。",
 stackTitle:"主な技術",
 principles:[
-{k:"LESS DEPENDENCY",t:"依存を最小限に",d:"標準ライブラリとプラットフォーム標準機能を優先し、長期的な保守コストを抑えます。"},
-{k:"LOCAL FIRST",t:"ローカル優先",d:"データは可能な限り、ユーザーが管理するデバイスとサーバーで処理・保存します。"},
-{k:"COMPLETE & VERIFIED",t:"完成後に公開",d:"完成し、動作確認済みのプロジェクトのみを掲載します。"}],
+{k:"LESS DEPENDENCY",t:"依存を最小限に",d:"標準ライブラリで済むなら、外部パッケージは入れない。部品が少なければ、あとで直すのも楽。"},
+{k:"LOCAL FIRST",t:"ローカル優先",d:"データは自分のデバイスとサーバーに置く。外には出さない。"},
+{k:"COMPLETE & VERIFIED",t:"完成後に公開",d:"動かないもの、確認していないものは載せない。"}],
 colophonTag:"04 / COLOPHON",colophonTitle:"このサイト",
 colophon:[
 {k:"デザイン / 開発",v:"Elowen"},
@@ -681,11 +766,11 @@ colophon:[
 {k:"ソース",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"技術詳細",pointsTitle:"技術ポイント",stackHead:"スタック",
 githubBtn:"GitHub リポジトリ ↗",liveBtn:"ライブサイト ↗",closeLabel:"閉じる",
-footerSource:"ソース · github.com/ybx77",rights:"© 2026 Elowen"}
+footerSource:"ソース · github.com/ybx77",fresh:"フレッシュに。",rights:"© 2026 Elowen"}
 };
 
 var STACK=["C++","libnx","Python","Electron","Node.js","JavaScript","Canvas","Tesseract.js","ZIP · SHA-256","GitHub Pages"];
-var TICKER=["SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","SINGLE FILE","GITHUB PAGES","SHANGHAI","SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","SINGLE FILE","GITHUB PAGES","SHANGHAI"];
+var TICKER=["SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","SINGLE FILE","GITHUB PAGES","SPLATOON 3","SHANGHAI","SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","SINGLE FILE","GITHUB PAGES","SPLATOON 3","SHANGHAI"];
 
 var root=document.documentElement;
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -729,7 +814,7 @@ function visual(id){
 
 function rowHtml(p,i){
   var n=PROJECTS.indexOf(p)+1;
-  return '<button class="row" data-id="'+p.id+'" style="--d:'+i+'">'
+  return '<button class="row cat-'+p.cat+'" data-id="'+p.id+'" style="--d:'+i+'">'
     +'<span class="row-no">0'+n+'</span>'
     +'<span class="row-main"><span class="row-t">'+L(p.title)+'</span><span class="row-s">'+p.id+'</span></span>'
     +'<span class="row-c">'+(p.cat==="web"?t().catWeb:t().catSystem)+'</span>'
@@ -819,6 +904,7 @@ function moveLens(){
   if(!b||!lens)return;
   lens.style.left=b.offsetLeft+"px";
   lens.style.width=b.offsetWidth+"px";
+  lens.setAttribute("data-ink",b.getAttribute("data-filter"));
 }
 /* GlassButtonGroup: 语言切换的滑动镜片 */
 function moveLangLens(){
