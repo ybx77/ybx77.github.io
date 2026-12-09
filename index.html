@@ -97,10 +97,11 @@ html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.3}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover::after{transform:scaleX(1)}
 .top-ctl{display:flex;align-items:center;gap:14px}
-.langs{display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:.7rem}
-.langbtn{padding:6px 9px;color:var(--muted);border-radius:999px;border:1px solid transparent;transition:color .2s,background .2s,border-color .2s}
+.lang-group{position:relative;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 45%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.lang-lens{position:absolute;top:3px;bottom:3px;left:3px;width:30px;border-radius:999px;background:color-mix(in srgb,var(--paper) 85%,transparent);border:1px solid var(--glass-edge);box-shadow:0 6px 18px -8px rgba(22,21,15,.35),inset 0 1px 0 var(--glass-hi);transition:left .5s var(--spring),width .5s var(--spring);pointer-events:none}
+.langbtn{position:relative;z-index:1;font-family:var(--mono);font-size:.7rem;padding:6px 9px;color:var(--muted);border-radius:999px;transition:color .2s}
 .langbtn:hover{color:var(--ink)}
-.langbtn.on{color:var(--ink);background:color-mix(in srgb,var(--paper) 70%,transparent);border-color:var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.langbtn.on{color:var(--ink)}
 .icon-btn{display:grid;place-items:center;width:38px;height:38px;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border:1px solid var(--glass-edge);border-radius:50%;box-shadow:inset 0 1px 0 var(--glass-hi);transition:border-color .25s,background .25s,transform .45s var(--spring)}
 .icon-btn:hover{border-color:var(--accent);transform:rotate(12deg) scale(1.06)}
 .icon-btn svg{width:16px;height:16px}
@@ -128,8 +129,9 @@ html[lang="en"] .h1{letter-spacing:-.035em}
 .btn{display:inline-flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:var(--ink);padding:14px 24px;border-radius:999px;font-size:.92rem;border:1px solid var(--glass-edge);box-shadow:0 10px 28px -14px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi),inset 0 -8px 16px -12px rgba(22,21,15,.18);transition:transform .45s var(--spring),background .25s,box-shadow .25s}
 .btn:hover{background:color-mix(in srgb,var(--paper) 78%,transparent);transform:translateY(-2px) scale(1.045)}
 .btn:active{transform:scale(.965)}
-.btn-arrow{font-family:var(--mono);font-size:.8rem;transition:transform .25s}
-.btn:hover .btn-arrow{transform:translate(2px,2px)}
+.btn-arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--paper) 70%,transparent);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi);font-family:var(--mono);font-size:.72rem;transition:transform .45s var(--spring),opacity .25s}
+.btn:hover .btn-arrow{transform:translate(2px,2px) scale(1.08)}
+.btn:active .btn-arrow{transform:scale(.55);opacity:.55}
 .textlink{font-size:.9rem;color:var(--ink-2);padding-bottom:3px;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
 .textlink:hover{color:var(--accent);border-color:var(--accent)}
 .now-card{background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-edge);border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 48px -24px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi);position:relative}
@@ -187,13 +189,7 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem)
 .about-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(30px,7vw,110px);align-items:start}
 .about-left{position:sticky;top:110px}
 .about-lead{font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.75;letter-spacing:-.005em;max-width:44ch}
-.principles{margin-top:46px;border-top:1px solid var(--line)}
-.principle{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding-left .35s var(--ease)}
-.principle:hover{padding-left:10px}
-.principle .num{font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--accent);font-style:italic}
-.principle h3{font-size:1.02rem;font-weight:600;letter-spacing:.01em}
-.principle .k{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
-.principle p{color:var(--muted);font-size:.9rem;line-height:1.75;margin-top:7px}
+.principles{margin-top:46px}
 .stack{margin-top:46px}
 .mini{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -222,12 +218,12 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem)
 .pv-label{margin-top:9px;color:var(--muted);font-size:.58rem;letter-spacing:.1em}
 @media(hover:none),(pointer:coarse){.preview{display:none}}
 
-.sheet{position:fixed;inset:0;z-index:1500;visibility:hidden}
+.sheet{position:fixed;inset:0;z-index:1500;visibility:hidden;display:flex;align-items:center;justify-content:center;padding:20px}
 .sheet.open{visibility:visible}
-.sheet-backdrop{position:absolute;inset:0;background:rgba(15,14,10,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(15,14,10,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
 .sheet.open .sheet-backdrop{opacity:1}
-.sheet-panel{position:absolute;top:0;right:0;height:100%;width:min(600px,100%);background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-left:1px solid var(--glass-edge);box-shadow:-24px 0 48px -24px rgba(0,0,0,.35);transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
-.sheet.open .sheet-panel{transform:none}
+.sheet-panel{position:relative;width:min(600px,100%);max-height:min(86vh,860px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--glass-edge);border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55),inset 0 1px 0 var(--glass-hi);transform:translateY(26px) scale(.95);opacity:0;transition:transform .55s var(--spring),opacity .35s;display:flex;flex-direction:column;overflow:hidden}
+.sheet.open .sheet-panel{transform:none;opacity:1}
 .sheet-top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,4vw,42px);border-bottom:1px solid var(--line);flex-shrink:0}
 .sheet-top .repo{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.06em}
 .sheet-close{width:34px;height:34px;font-size:.8rem}
@@ -276,6 +272,88 @@ body.lock{overflow:hidden}
   .post-meta{grid-column:1/-1}
   .post-body{grid-column:1/2}
 }
+/* ===== Liquid Glass · 第二轮：Switch / Search / Badge / Accordion / Dialog / Toast / Sweep ===== */
+/* Switch (flip): 主题切换 — 镜片旋钮滑过轨道，途中膨胀 */
+.switch{flex:none;display:inline-flex;align-items:center}
+.sw-track{position:relative;display:inline-flex;align-items:center;width:58px;height:30px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -6px 10px -8px rgba(22,21,15,.25);transition:background .35s,border-color .35s}
+.sw-track svg{width:13px;height:13px;position:absolute;top:50%;margin-top:-6.5px;color:var(--muted);transition:color .3s}
+.sw-sun{left:8px}
+.sw-moon{right:8px}
+.sw-knob{position:absolute;left:3px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 3px 8px rgba(22,21,15,.35),inset 0 1px 0 #fff;transition:transform .55s var(--spring),background .3s,scale .3s var(--spring)}
+html[data-theme="dark"] .sw-knob{background:#f4f1e8}
+.switch[aria-checked="true"] .sw-track{background:color-mix(in srgb,var(--accent) 82%,var(--paper));border-color:transparent}
+.switch[aria-checked="true"] .sw-knob{transform:translateX(28px)}
+.switch[aria-checked="true"] .sw-sun{color:rgba(255,255,255,.75)}
+.switch[aria-checked="true"] .sw-moon{color:var(--paper)}
+.switch.flipping .sw-knob{scale:1.28}
+.switch:hover .sw-track{border-color:var(--accent)}
+/* GlassSearch (find): 玻璃搜索框 + 滴落层片 + 结果浮层 */
+.search-wrap{position:relative;margin:40px 0 0}
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 18px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-hi);transition:box-shadow .3s,border-color .3s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 18px 40px -18px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi)}
+.search-icon{flex:none;width:17px;height:17px;color:var(--muted)}
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;font:inherit;font-size:.95rem;color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+.search-clear{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--paper) 75%,transparent);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi);color:var(--muted);font-size:.68rem;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .3s var(--spring),transform .45s var(--spring)}
+.search.has-text .search-clear{opacity:1;transform:scale(1);pointer-events:auto}
+.search-clear:hover{color:var(--accent);border-color:var(--accent)}
+.droplets{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.droplet{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--paper) 60%,transparent);border:1px solid var(--glass-edge);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);animation:dropIn .5s var(--spring) backwards;transition:color .2s,border-color .2s,background .2s}
+.droplet:nth-child(2){animation-delay:.07s}
+.droplet:nth-child(3){animation-delay:.14s}
+.droplet:hover{color:var(--accent);border-color:var(--accent)}
+.droplet.on{color:#fff;background:var(--accent);border-color:transparent}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px) scale(.6)}to{opacity:1;transform:none}}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 12px);z-index:60;overflow:hidden;border-radius:18px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 28px 56px -20px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi);animation:dropIn .35s var(--spring)}
+.sr-row{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line-2);transition:background .2s}
+.sr-row:last-child{border-bottom:0}
+.sr-row:hover{background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.sr-layer{flex:none;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);width:44px}
+.sr-t{font-size:.94rem;font-weight:600}
+.sr-d{display:block;font-size:.82rem;color:var(--muted);font-weight:400;margin-top:2px}
+.sr-empty{padding:16px 18px;color:var(--muted);font-size:.9rem}
+/* GlassBadge (flow): 精选项目上的流动文字徽章 */
+.badge-flow{position:absolute;top:-11px;right:16px;z-index:2;display:inline-flex;align-items:center;overflow:hidden;width:88px;height:22px;border-radius:999px;background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(207,69,32,.7)}
+.badge-flow-in{display:inline-flex;white-space:nowrap;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;animation:badgeFlow 5s linear infinite}
+.badge-flow-in span{padding-right:6px}
+.row:hover .badge-flow-in{animation-duration:2.2s}
+@keyframes badgeFlow{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.badge-flow-in{animation:none;justify-content:center;width:100%}}
+/* GlassAccordion (part, tiles): 原则区块改为可展开的瓷砖 */
+.acc-item{border:1px solid var(--glass-edge);border-radius:18px;background:color-mix(in srgb,var(--paper) 45%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);margin-bottom:10px;overflow:hidden;transition:transform .45s var(--spring),box-shadow .3s,border-color .3s}
+.acc-item.open{transform:translateY(-2px);box-shadow:0 18px 36px -18px rgba(22,21,15,.45),inset 0 1px 0 var(--glass-hi)}
+.acc-trigger{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px;cursor:pointer}
+.acc-trigger .num{font-family:var(--display);font-size:1.7rem;line-height:1;color:var(--accent);font-style:italic;flex:none}
+.acc-title{flex:1;min-width:0}
+.acc-title .k{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.acc-title h3{font-size:1rem;font-weight:600;letter-spacing:.01em}
+.acc-chev{flex:none;font-family:var(--mono);color:var(--muted);transition:transform .45s var(--spring)}
+.acc-item.open .acc-chev{transform:rotate(180deg);color:var(--accent)}
+.acc-content{max-height:0;overflow:hidden;transition:max-height .5s var(--spring)}
+.acc-item.open .acc-content{max-height:220px}
+.acc-content p{color:var(--muted);font-size:.9rem;line-height:1.75;padding:0 20px 20px;margin:0}
+/* GlassCard (hold): NOW 卡片与 Dialog 的边缘随指针亮起 */
+.now-card{overflow:hidden}
+.now-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.25),transparent 70%);opacity:0;transition:opacity .3s}
+.now-card:hover::after{opacity:1}
+.sheet-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .3s}
+.sheet-panel:hover::after{opacity:1}
+/* GlassToaster (arrive): 右下角玻璃提示 */
+.toaster{position:fixed;right:20px;bottom:20px;z-index:3000;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{display:flex;align-items:center;gap:12px;min-width:250px;max-width:min(340px,calc(100vw - 40px));padding:13px 14px 13px 16px;border-radius:16px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 24px 48px -20px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi);animation:toastIn .55s var(--spring)}
+.toast.out{animation:toastOut .28s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.96)}}
+.toast-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem}
+.toast-tx{flex:1;min-width:0}
+.toast-tx b{display:block;font-size:.9rem;font-weight:600}
+.toast-tx span{display:block;font-size:.8rem;color:var(--muted);margin-top:1px}
+.toast-x{flex:none;width:26px;height:26px;border-radius:50%;color:var(--muted);font-size:.7rem}
+.toast-x:hover{color:var(--accent)}
+/* sweepPage (turn): 跳转文章前一道颜色波扫过屏幕 */
+.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:var(--accent);clip-path:inset(0 100% 0 0)}
+.sweep.go{animation:sweepIn .5s var(--ease) forwards}
+@keyframes sweepIn{to{clip-path:inset(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -295,14 +373,18 @@ body.lock{overflow:hidden}
       <a href="#colophon"><b>04</b><span data-i18n="navSite">本站</span></a>
     </nav>
     <div class="top-ctl">
-      <div class="langs" role="group" aria-label="Language">
+      <div class="lang-group" role="group" aria-label="Language">
+        <span class="lang-lens" id="langLens" aria-hidden="true"></span>
         <button class="langbtn" data-lang="zh">中</button>
         <button class="langbtn" data-lang="en">EN</button>
         <button class="langbtn" data-lang="ja">日</button>
       </div>
-      <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>
+      <button class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="切换深浅色">
+        <span class="sw-track">
+          <svg class="sw-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+          <svg class="sw-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>
+          <span class="sw-knob"></span>
+        </span>
       </button>
     </div>
   </div>
@@ -349,6 +431,19 @@ body.lock{overflow:hidden}
         <span class="tag" data-i18n="workTag">01 / SELECTED WORK</span>
         <h2 data-i18n="workTitle">精选项目</h2>
         <p class="sec-desc" data-i18n="workDesc">四个做完并公开的项目。点击任意一行查看技术细节。</p>
+      </div>
+      <div class="search-wrap" data-reveal>
+        <div class="search" id="searchBox">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="searchInput" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-label="搜索" placeholder="搜索项目、笔记、章节…"/>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索">✕</button>
+        </div>
+        <div class="droplets" id="searchLayers" hidden>
+          <button type="button" class="droplet" data-layer="projects">项目</button>
+          <button type="button" class="droplet" data-layer="notes">笔记</button>
+          <button type="button" class="droplet" data-layer="sections">章节</button>
+        </div>
+        <div class="search-results" id="searchResults" role="listbox" hidden></div>
       </div>
       <div class="filters" data-reveal>
         <div class="filter-group" role="group" aria-label="Filter">
@@ -441,6 +536,9 @@ body.lock{overflow:hidden}
   </article>
 </div>
 
+<div class="toaster" id="toaster" aria-live="polite"></div>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+
 <script>
 var PROJECTS=[
 {id:"switch-cloud-sync",featured:true,cat:"system",year:"2026",lang:"C++",langColor:"#2b4acb",num:"01",
@@ -505,6 +603,7 @@ nowText:"正在维护 4 个公开项目，并把它们一个个打磨到顺手�
 clockLabel:"本地时间",placeLabel:"所在",placeValue:"上海 · UTC+8",statusLabel:"状态",statusValue:"持续更新",
 scroll:"向下浏览",workTag:"01 / SELECTED WORK",workTitle:"精选项目",workDesc:"四个做完并公开的项目。点击任意一行查看技术细节。",
 filterAll:"全部",filterSystem:"系统与桌面",filterWeb:"网页工具",
+searchPh:"搜索项目、笔记、章节…",searchEmpty:"没有找到匹配的结果",copyLink:"复制链接",copied:"链接已复制",
 catSystem:"系统 / 桌面",catWeb:"网页",
 aboutTag:"03 / ABOUT",aboutTitle:"关于",
 aboutLead:"我做系统工具和网页工具，喜欢在限制里做设计：标准库优先、数据留在本地、做完再发布。这个站点是一张名片，也是一份清单。",
@@ -534,6 +633,7 @@ nowText:"Maintaining four public projects, polishing each one until it feels eff
 clockLabel:"Local time",placeLabel:"Based in",placeValue:"Shanghai · UTC+8",statusLabel:"Status",statusValue:"Always shipping",
 scroll:"Scroll",workTag:"01 / SELECTED WORK",workTitle:"Selected Work",workDesc:"Four finished, public projects. Pick a row for the technical detail.",
 filterAll:"All",filterSystem:"System & Desktop",filterWeb:"Web Tools",
+searchPh:"Search projects, notes, sections…",searchEmpty:"No matches found",copyLink:"Copy link",copied:"Link copied",
 catSystem:"System / Desktop",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"About",
 aboutLead:"I build system utilities and web tools, and I like designing inside constraints: standard library first, data stays local, ship only when it is done. This site is a business card and an inventory.",
@@ -563,6 +663,7 @@ nowText:"公開中の4つのプロジェクトを保守しながら、ひとつ�
 clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"上海 · UTC+8",statusLabel:"状況",statusValue:"継続更新",
 scroll:"スクロール",workTag:"01 / SELECTED WORK",workTitle:"厳選プロジェクト",workDesc:"完成し公開している4つのプロジェクト。行を選ぶと技術詳細を表示します。",
 filterAll:"すべて",filterSystem:"システム・デスクトップ",filterWeb:"Web ツール",
+searchPh:"プロジェクト・ノート・章を検索…",searchEmpty:"一致する結果がありません",copyLink:"リンクをコピー",copied:"リンクをコピーしました",
 catSystem:"システム / デスクトップ",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"プロフィール",
 aboutLead:"システムツールと Web ツールを作っています。制約の中で設計するのが好きで、標準ライブラリ優先・データはローカルに・完成してから公開、を守っています。このサイトは名刺であり、作業の一覧でもあります。",
@@ -633,7 +734,9 @@ function rowHtml(p,i){
     +'<span class="row-main"><span class="row-t">'+L(p.title)+'</span><span class="row-s">'+p.id+'</span></span>'
     +'<span class="row-c">'+(p.cat==="web"?t().catWeb:t().catSystem)+'</span>'
     +'<span class="row-y">'+p.year+'</span>'
-    +'<span class="row-a">↗</span></button>';
+    +'<span class="row-a">↗</span>'
+    +(p.featured?'<span class="badge-flow" aria-hidden="true"><span class="badge-flow-in"><span>精選 · FEATURED · </span><span>精選 · FEATURED · </span></span></span>':'')
+    +'</button>';
 }
 
 function renderList(){
@@ -645,7 +748,7 @@ function renderList(){
 function renderStatic(){
   $("#tickerTrack").innerHTML=TICKER.map(function(x){return "<span>"+x+"</span>"}).join("");
   $("#principles").innerHTML=t().principles.map(function(p,i){
-    return '<div class="principle" data-reveal><span class="num">0'+(i+1)+'</span><div><span class="k">'+p.k+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p></div></div>';
+    return '<div class="acc-item" data-reveal><button class="acc-trigger" type="button" aria-expanded="false"><span class="num">0'+(i+1)+'</span><span class="acc-title"><span class="k">'+p.k+'</span><h3>'+p.t+'</h3></span><span class="acc-chev">⌄</span></button><div class="acc-content"><p>'+p.d+'</p></div></div>';
   }).join("");
   $("#stackChips").innerHTML=STACK.map(function(x){return '<span class="chip">'+x+'</span>'}).join("");
   $("#colophonList").innerHTML=t().colophon.map(function(r){return "<div><dt>"+r.k+"</dt><dd>"+r.v+"</dd></div>"}).join("");
@@ -663,10 +766,13 @@ function applyLang(){
   renderStatic();
   renderList();
   moveLens();
+  moveLangLens();
+  var si=$("#searchInput");if(si)si.setAttribute("placeholder",t().searchPh);
 }
 
 function setTheme(mode){
   root.setAttribute("data-theme",mode);
+  var sw=$("#themeBtn");if(sw)sw.setAttribute("aria-checked",mode==="dark"?"true":"false");
   var meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.setAttribute("content",mode==="dark"?"#13120e":"#f1eee6");
   try{localStorage.setItem("elowen-theme",mode)}catch(e){}
@@ -678,6 +784,8 @@ function setTheme(mode){
   else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)setTheme("dark");
 })();
 $("#themeBtn").addEventListener("click",function(){
+  var b=this;b.classList.add("flipping");
+  setTimeout(function(){b.classList.remove("flipping")},320);
   setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
 });
 $$(".langbtn").forEach(function(b){
@@ -712,8 +820,15 @@ function moveLens(){
   lens.style.left=b.offsetLeft+"px";
   lens.style.width=b.offsetWidth+"px";
 }
-window.addEventListener("resize",moveLens);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveLens);
+/* GlassButtonGroup: 语言切换的滑动镜片 */
+function moveLangLens(){
+  var b=$(".langbtn.on"),lens=$("#langLens");
+  if(!b||!lens)return;
+  lens.style.left=b.offsetLeft+"px";
+  lens.style.width=b.offsetWidth+"px";
+}
+window.addEventListener("resize",function(){moveLens();moveLangLens()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveLens();moveLangLens()});
 
 var preview=$("#preview"),pvArt=$("#pvArt"),pvLabel=$("#pvLabel");
 var hoverable=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -756,6 +871,7 @@ function openSheet(id){
     }).join("")+'</ol>'
     +'<h4 class="mini">'+t().stackHead+'</h4><div class="chips">'+p.stack.map(function(s){return '<span class="chip">'+s+'</span>'}).join("")+'</div>'
     +'<div class="sheet-links"><a class="btn" href="'+p.github+'" target="_blank" rel="noopener">'+t().githubBtn+'</a>'
+    +'<button class="ghost-btn" type="button" data-copy="'+p.github+'">'+t().copyLink+'</button>'
     +(p.live?'<a class="ghost-btn" href="'+p.live+'" target="_blank" rel="noopener">'+t().liveBtn+'</a>':'')+'</div>';
   $("#sheetRepo").textContent="ybx77/"+p.id;
   lastFocus=document.activeElement;
@@ -887,8 +1003,142 @@ window.addEventListener("scroll",function(){
   window.__field={refresh:function(){readColors();draw(true)}};
 })();
 
+/* ---- GlassSearch (find): one field, three layers — projects / notes / sections ---- */
+var searchInput=$("#searchInput"),searchBox=$("#searchBox"),searchResults=$("#searchResults"),searchLayers=$("#searchLayers");
+var searchLayer=null,searchTimer=null;
+function searchLayerLabel(l){return l==="projects"?"项目":l==="notes"?"笔记":"章节"}
+function searchIndex(){
+  var idx=[];
+  PROJECTS.forEach(function(p){
+    idx.push({layer:"projects",title:L(p.title),desc:L(p.desc),id:p.id});
+  });
+  idx.push({layer:"notes",title:"OpenClash 与 AdGuard Home 的分层 DNS",desc:"去广告交给 AdGuard，分流交给 Clash。",href:"posts/dns-setup.html"});
+  idx.push({layer:"sections",title:t().workTitle,desc:t().workDesc,href:"#work"});
+  idx.push({layer:"sections",title:t().notesTitle,desc:t().notesDesc,href:"#notes"});
+  idx.push({layer:"sections",title:t().aboutTitle,desc:t().aboutLead,href:"#about"});
+  idx.push({layer:"sections",title:t().colophonTitle,desc:"",href:"#colophon"});
+  return idx;
+}
+function showDroplets(){
+  if(searchInput.value.trim())return;
+  searchLayers.hidden=false;
+}
+function runSearch(){
+  var q=searchInput.value.trim().toLowerCase();
+  searchBox.classList.toggle("has-text",q.length>0);
+  if(!q){
+    searchResults.hidden=true;searchInput.setAttribute("aria-expanded","false");
+    if(document.activeElement===searchInput)showDroplets();
+    return;
+  }
+  searchLayers.hidden=true;
+  var hits=searchIndex().filter(function(it){
+    if(searchLayer&&it.layer!==searchLayer)return false;
+    return (it.title+" "+(it.desc||"")+" "+(it.id||"")).toLowerCase().indexOf(q)>-1;
+  }).slice(0,8);
+  if(!hits.length){
+    searchResults.innerHTML='<div class="sr-empty">'+t().searchEmpty+'</div>';
+  }else{
+    searchResults.innerHTML=hits.map(function(it){
+      return '<button type="button" class="sr-row" role="option" data-layer="'+it.layer+'" data-id="'+(it.id||"")+'" data-href="'+(it.href||"")+'"><span class="sr-layer">'+searchLayerLabel(it.layer)+'</span><span><span class="sr-t">'+it.title+'</span>'+(it.desc?'<span class="sr-d">'+it.desc+'</span>':'')+'</span></button>';
+    }).join("");
+  }
+  searchResults.hidden=false;searchInput.setAttribute("aria-expanded","true");
+}
+searchInput.addEventListener("focus",function(){searchTimer=setTimeout(showDroplets,500)});
+searchInput.addEventListener("input",runSearch);
+searchInput.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){searchInput.value="";runSearch();searchInput.blur()}
+});
+$("#searchClear").addEventListener("click",function(){
+  searchInput.value="";searchLayer=null;
+  $$(".droplet",searchLayers).forEach(function(d){d.classList.remove("on")});
+  runSearch();searchInput.focus();
+});
+searchLayers.addEventListener("click",function(e){
+  var d=e.target.closest(".droplet");if(!d)return;
+  var on=d.classList.contains("on");
+  $$(".droplet",searchLayers).forEach(function(x){x.classList.remove("on")});
+  searchLayer=on?null:d.getAttribute("data-layer");
+  if(searchLayer)d.classList.add("on");
+  searchInput.focus();runSearch();
+});
+searchResults.addEventListener("click",function(e){
+  var row=e.target.closest(".sr-row");if(!row)return;
+  var layer=row.getAttribute("data-layer"),id=row.getAttribute("data-id"),href=row.getAttribute("data-href");
+  searchInput.value="";searchResults.hidden=true;searchLayers.hidden=true;searchBox.classList.remove("has-text");
+  if(layer==="projects"&&id)openSheet(id);
+  else if(href&&href.charAt(0)==="#"){var el=$(href);if(el)el.scrollIntoView({behavior:"smooth"})}
+  else if(href)sweepTo(href);
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-wrap")){searchResults.hidden=true;searchLayers.hidden=true}
+});
+
+/* ---- GlassAccordion (part, tiles): 原则瓷砖，单开 ---- */
+$("#principles").addEventListener("click",function(e){
+  var tr=e.target.closest(".acc-trigger");if(!tr)return;
+  var item=tr.closest(".acc-item"),wasOpen=item.classList.contains("open");
+  $$(".acc-item",this).forEach(function(x){x.classList.remove("open");x.querySelector(".acc-trigger").setAttribute("aria-expanded","false")});
+  if(!wasOpen){item.classList.add("open");tr.setAttribute("aria-expanded","true")}
+});
+
+/* ---- GlassToaster (arrive) ---- */
+function showToast(title,desc){
+  var box=$("#toaster");if(!box)return;
+  var el=document.createElement("div");
+  el.className="toast";el.setAttribute("role","status");
+  el.innerHTML='<span class="toast-ic">✓</span><span class="toast-tx"><b></b>'+(desc?'<span></span>':'')+'</span><button class="toast-x" type="button" aria-label="关闭">✕</button>';
+  el.querySelector("b").textContent=title;
+  if(desc)el.querySelector(".toast-tx span").textContent=desc;
+  box.appendChild(el);
+  var done=false;
+  var kill=function(){if(done)return;done=true;el.classList.add("out");setTimeout(function(){el.remove()},280)};
+  setTimeout(kill,5000);
+  el.querySelector(".toast-x").addEventListener("click",kill);
+  el.addEventListener("click",function(e){if(!e.target.closest(".toast-x"))kill()});
+  while(box.children.length>3)box.firstChild.remove();
+}
+function copyText(text,msg){
+  function done(){showToast(msg)}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}
+    ta.remove();done();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+}
+sheetBody.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy]");if(!b)return;
+  copyText(b.getAttribute("data-copy"),t().copied);
+});
+
+/* ---- sweepPage (turn): 跳转前颜色波扫过 ---- */
+function sweepTo(url){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){location.href=url;return}
+  var s=$("#sweep");if(!s){location.href=url;return}
+  s.classList.add("go");
+  setTimeout(function(){location.href=url},480);
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest(".post-row");
+  if(a){e.preventDefault();sweepTo(a.getAttribute("href"))}
+});
+
+/* ---- GlassCard (hold): 边缘高光跟随指针 ---- */
+document.addEventListener("mousemove",function(e){
+  var card=e.target.closest(".now-card,.sheet-panel");
+  if(!card)return;
+  var r=card.getBoundingClientRect();
+  card.style.setProperty("--mx",(e.clientX-r.left)+"px");
+  card.style.setProperty("--my",(e.clientY-r.top)+"px");
+},{passive:true});
+
 applyLang();
-setTimeout(moveLens,300);
+setTimeout(function(){moveLens();moveLangLens()},300);
 requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add("loaded")},120)});
 </script>
 </body>

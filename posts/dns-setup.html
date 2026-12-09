@@ -25,12 +25,19 @@
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.22,.75,.2,1);
   --pad:clamp(20px,6vw,80px);
+  --glass-edge:rgba(255,255,255,.55);
+  --glass-hi:rgba(255,255,255,.65);
+  --glass-shadow:0 12px 32px -18px rgba(22,21,15,.45);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
 html[data-theme="dark"]{
   --bg:#13120e; --bg-2:#1a1813; --paper:#1a1813;
   --ink:#efeade; --ink-2:#c7c1b2; --muted:#8d8777;
   --line:rgba(239,234,222,.16); --line-2:rgba(239,234,222,.08);
   --accent:#ff6b3d; --accent-soft:rgba(255,107,61,.085);
+  --glass-edge:rgba(239,234,222,.18);
+  --glass-hi:rgba(255,255,255,.14);
+  --glass-shadow:0 12px 32px -18px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -47,13 +54,16 @@ a{color:inherit;text-decoration:none}
 html[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.3}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 
-.top{position:sticky;left:0;right:0;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;justify-content:space-between;height:68px;width:min(1280px,100% - calc(var(--pad)*2));margin-inline:auto}
+.top{position:sticky;left:0;right:0;top:14px;z-index:1000;background:transparent}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;width:min(1280px,100% - calc(var(--pad)*2));margin-inline:auto;padding:0 10px 0 22px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(22,21,15,.05)}
 .brand{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--display);font-size:1.45rem}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-6px)}
 .top-ctl{display:flex;align-items:center;gap:14px}
-.theme-btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);padding:6px 12px;border-radius:100px;transition:color .2s,border-color .2s,background .2s;appearance:none}
-.theme-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+/* GlassButtonGroup (share): 首页与复制链接共用一个玻璃体 */
+.btn-group{position:relative;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 45%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.gb-item{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border-radius:100px;transition:color .2s;cursor:pointer}
+.gb-item:hover{color:var(--accent)}
+.gb-sep{width:1px;height:20px;background:var(--line);flex:none}
 
 .article{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;padding:clamp(46px,8vw,84px) 0 0}
 .head{border-bottom:1px solid var(--line);padding-bottom:clamp(26px,4vw,38px)}
@@ -69,7 +79,7 @@ h1 em{font-style:italic;color:var(--accent)}
   padding-left:18px;border-left:2px solid var(--line);
 }
 
-.toc{border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:8px}
+.toc{background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--glass-edge);border-radius:20px;padding:22px 24px;margin-bottom:8px;box-shadow:0 24px 48px -24px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi)}
 .toc b{display:block;color:var(--muted);font-weight:400;margin-bottom:11px}
 .toc ol{margin:0;padding-left:20px;font-size:.9rem;color:var(--ink-2);columns:2;column-gap:34px}
 .toc li{margin:5px 0;list-style:decimal}
@@ -95,14 +105,17 @@ em{font-style:normal;background:var(--accent-soft);padding:.06em .28em;border-ra
 
 code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);padding:.14em .42em;border-radius:3px;color:var(--ink)}
 pre{
-  background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;
+  background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glass-edge);border-radius:16px;
   padding:16px 18px;overflow-x:auto;margin:1.3em 0;font-size:.8rem;line-height:1.7;
+  box-shadow:0 10px 28px -14px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi);
 }
 pre code{background:none;padding:0;font-size:inherit;color:var(--ink-2)}
 pre .c{color:var(--muted)}
 pre .k{color:var(--accent)}
 
 table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.87rem}
+.tbl{background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--glass-edge);border-radius:16px;padding:6px 18px;margin:1.4em 0;box-shadow:0 10px 28px -14px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi);overflow-x:auto}
+.tbl table{margin:0}
 th{
   text-align:left;color:var(--muted);font-family:var(--mono);font-size:.66rem;
   letter-spacing:.09em;text-transform:uppercase;font-weight:400;
@@ -114,14 +127,17 @@ tr:last-child td{border-bottom:none}
 
 .ascii{
   font-family:var(--mono);font-size:.76rem;line-height:1.75;
-  background:var(--bg-2);border:1px solid var(--line-2);border-radius:5px;
+  background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glass-edge);border-radius:16px;
   padding:18px 20px;margin:1.4em 0;color:var(--ink-2);
   overflow-x:auto;white-space:pre;
+  box-shadow:0 10px 28px -14px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi);
 }
 
 .note{
-  border-left:2px solid var(--accent);background:var(--accent-soft);
-  padding:14px 18px;margin:1.4em 0;border-radius:0 4px 4px 0;
+  border:1px solid var(--glass-edge);border-left:2px solid var(--accent);background:color-mix(in srgb,var(--paper) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  padding:14px 18px;margin:1.4em 0;border-radius:0 16px 16px 0;
+  box-shadow:0 10px 28px -14px rgba(22,21,15,.4),inset 0 1px 0 var(--glass-hi);
 }
 .note b{display:block;color:var(--accent);font-weight:400;margin-bottom:5px}
 .note p{margin:.4em 0;font-size:.95rem;color:var(--ink-2)}
@@ -129,6 +145,8 @@ tr:last-child td{border-bottom:none}
 .end{margin-top:3.4em;padding-top:1.6em;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 .end a{color:var(--accent);border-bottom:1px solid var(--line);transition:border-color .15s}
 .end a:hover{border-color:var(--accent)}
+.end .home-btn{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glass-edge);padding:12px 20px;border-radius:999px;font-size:.86rem;color:var(--ink);box-shadow:inset 0 1px 0 var(--glass-hi);transition:transform .45s var(--spring),border-color .25s,color .25s}
+.end .home-btn:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
 
 footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
 .foot-in{width:min(720px,100% - calc(var(--pad)*2));margin-inline:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
@@ -140,6 +158,69 @@ footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
   pre{font-size:.75rem;padding:13px 14px}
   table{font-size:.82rem}
 }
+/* ===== Liquid Glass · 第二轮：Switch / Accordion / Toast / Sweep / TOC Search ===== */
+/* Switch (flip): 主题切换 — 镜片旋钮滑过轨道，途中膨胀 */
+.switch{flex:none;display:inline-flex;align-items:center}
+.sw-track{position:relative;display:inline-flex;align-items:center;width:58px;height:30px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -6px 10px -8px rgba(22,21,15,.25);transition:background .35s,border-color .35s}
+.sw-track svg{width:13px;height:13px;position:absolute;top:50%;margin-top:-6.5px;color:var(--muted);transition:color .3s}
+.sw-sun{left:8px}
+.sw-moon{right:8px}
+.sw-knob{position:absolute;left:3px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 3px 8px rgba(22,21,15,.35),inset 0 1px 0 #fff;transition:transform .55s var(--spring),background .3s,scale .3s var(--spring)}
+html[data-theme="dark"] .sw-knob{background:#f4f1e8}
+.switch[aria-checked="true"] .sw-track{background:color-mix(in srgb,var(--accent) 82%,var(--paper));border-color:transparent}
+.switch[aria-checked="true"] .sw-knob{transform:translateX(28px)}
+.switch[aria-checked="true"] .sw-sun{color:rgba(255,255,255,.75)}
+.switch[aria-checked="true"] .sw-moon{color:var(--paper)}
+.switch.flipping .sw-knob{scale:1.28}
+.switch:hover .sw-track{border-color:var(--accent)}
+/* GlassSearch (find): 目录内搜索 + 清除水滴 */
+.toc-search{display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 60%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);margin-bottom:14px;transition:border-color .3s}
+.toc-search:focus-within{border-color:var(--accent)}
+.toc-search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;font:inherit;font-size:.88rem;color:var(--ink)}
+.toc-search input::placeholder{color:var(--muted)}
+.search-clear{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--paper) 75%,transparent);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi);color:var(--muted);font-size:.66rem;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .3s var(--spring),transform .45s var(--spring);cursor:pointer}
+.toc-search.has-text .search-clear{opacity:1;transform:scale(1);pointer-events:auto}
+.search-clear:hover{color:var(--accent);border-color:var(--accent)}
+.toc li.hidden{display:none}
+/* GlassAccordion (part, tiles): FAQ 改为可展开的瓷砖 */
+.acc{margin-top:1.2em}
+.acc-item{border:1px solid var(--glass-edge);border-radius:18px;background:color-mix(in srgb,var(--paper) 45%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);margin-bottom:10px;overflow:hidden;transition:transform .45s var(--spring),box-shadow .3s}
+.acc-item.open{transform:translateY(-2px);box-shadow:0 18px 36px -18px rgba(22,21,15,.45),inset 0 1px 0 var(--glass-hi)}
+.acc-trigger{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;cursor:pointer}
+.acc-q{flex:1;min-width:0;font-size:.98rem;font-weight:600;line-height:1.5}
+.acc-chev{flex:none;font-family:var(--mono);color:var(--muted);transition:transform .45s var(--spring)}
+.acc-item.open .acc-chev{transform:rotate(180deg);color:var(--accent)}
+.acc-content{max-height:0;overflow:hidden;transition:max-height .5s var(--spring)}
+.acc-item.open .acc-content{max-height:420px}
+.acc-content p{color:var(--ink-2);font-size:.92rem;line-height:1.75;padding:0 20px 20px;margin:0}
+/* 代码块复制按钮：悬停时从玻璃块上捏出一颗水滴 */
+pre{position:relative}
+.copy-code{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted);padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--paper) 70%,transparent);border:1px solid var(--glass-edge);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 1px 0 var(--glass-hi);opacity:0;transform:scale(.85);transition:opacity .25s,transform .35s var(--spring),color .2s,border-color .2s;cursor:pointer}
+pre:hover .copy-code,pre:focus-within .copy-code{opacity:1;transform:scale(1)}
+.copy-code:hover{color:var(--accent);border-color:var(--accent)}
+/* GlassCard (hold): 目录边缘随指针亮起 */
+.toc{position:relative;overflow:hidden}
+.toc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 70%);opacity:0;transition:opacity .3s}
+.toc:hover::after{opacity:1}
+/* GlassToaster (arrive): 右下角玻璃提示 */
+.toaster{position:fixed;right:20px;bottom:20px;z-index:3000;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{display:flex;align-items:center;gap:12px;min-width:250px;max-width:min(340px,calc(100vw - 40px));padding:13px 14px 13px 16px;border-radius:16px;border:1px solid var(--glass-edge);background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 24px 48px -20px rgba(22,21,15,.5),inset 0 1px 0 var(--glass-hi);animation:toastIn .55s var(--spring)}
+.toast.out{animation:toastOut .28s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.96)}}
+.toast-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem}
+.toast-tx{flex:1;min-width:0}
+.toast-tx b{display:block;font-size:.9rem;font-weight:600}
+.toast-tx span{display:block;font-size:.8rem;color:var(--muted);margin-top:1px}
+.toast-x{flex:none;width:26px;height:26px;border-radius:50%;color:var(--muted);font-size:.7rem;cursor:pointer}
+.toast-x:hover{color:var(--accent)}
+/* sweepPage (turn): 返回首页前一道颜色波扫过屏幕 */
+.sweep{position:fixed;inset:0;z-index:4000;pointer-events:none;background:var(--accent);clip-path:inset(0 100% 0 0)}
+.sweep.go{animation:sweepIn .5s var(--ease) forwards}
+@keyframes sweepIn{to{clip-path:inset(0 0 0 0)}}
+/* 目录跳转目标短暂高亮 */
+@keyframes flashBg{0%{background:var(--accent-soft)}100%{background:transparent}}
+h2.flash{animation:flashBg 2.2s ease;border-radius:8px}
 </style>
 </head>
 <body>
@@ -150,8 +231,18 @@ footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
   <div class="top-in">
     <a class="brand" href="../"><span class="brand-dot"></span>elowen</a>
     <div class="top-ctl">
-      <a class="theme-btn" href="../index.html">← 首页</a>
-      <button class="theme-btn" id="themeBtn" type="button">主题</button>
+      <div class="btn-group" role="group" aria-label="页面操作">
+        <a class="gb-item" href="../index.html">← 首页</a>
+        <span class="gb-sep" aria-hidden="true"></span>
+        <button class="gb-item" id="copyLinkBtn" type="button">复制链接</button>
+      </div>
+      <button class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="切换深浅色">
+        <span class="sw-track">
+          <svg class="sw-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+          <svg class="sw-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>
+          <span class="sw-knob"></span>
+        </span>
+      </button>
     </div>
   </div>
 </header>
@@ -169,6 +260,10 @@ footer{border-top:1px solid var(--line);margin-top:3.4em;padding:26px 0 56px}
 
   <div class="toc">
     <b class="mono">目录</b>
+    <div class="toc-search">
+      <input id="tocSearch" type="text" autocomplete="off" spellcheck="false" placeholder="在目录中搜索…" aria-label="搜索目录"/>
+      <button class="search-clear" id="tocClear" type="button" aria-label="清除">✕</button>
+    </div>
     <ol>
       <li><a href="#why">为什么不能只装一个</a></li>
       <li><a href="#arch">三层架构与端口</a></li>
@@ -202,6 +297,7 @@ clash (mihomo)      fake-ip、规则分流、DoH
    ├── 国内域名 → doh.pub / dns.alidns.com（规则强制 DIRECT）
    └── 国外域名 → dns.google / dns.cloudflare.com（走代理）</div>
 
+  <div class="tbl">
   <table>
     <tr><th>服务</th><th>端口</th><th>职责</th></tr>
     <tr><td>AdGuard Home</td><td><code>53</code></td><td>客户端入口，过滤与日志</td></tr>
@@ -211,6 +307,7 @@ clash (mihomo)      fake-ip、规则分流、DoH
     <tr><td>clash 混合代理</td><td><code>7893</code></td><td>HTTP/SOCKS</td></tr>
     <tr><td>clash API</td><td><code>9090</code></td><td>节点与状态</td></tr>
   </table>
+  </div>
 
   <div class="note">
     <b>关键认知</b>
@@ -318,21 +415,31 @@ dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></c
 
   <h2 id="faq">几个常见误解</h2>
 
-  <h3>「拦截率只有 20%，是不是配错了？」</h3>
-  <p>不是。AdGuard 仪表盘的百分比是「拦截数 ÷ 总查询数」。日常流量里绝大多数是正常域名——淘宝、iCloud、微信、各种 CDN——所以 <strong>20–30% 才是健康值</strong>。网页测分（比如 adblock-tester.com）是另一个指标，测的是页面里的广告位被挡掉多少，那个上 90 才算好。</p>
+  <div class="acc" id="faqAcc">
+    <div class="acc-item">
+      <button class="acc-trigger" type="button" aria-expanded="false"><span class="acc-q">「拦截率只有 20%，是不是配错了？」</span><span class="acc-chev">⌄</span></button>
+      <div class="acc-content"><p>不是。AdGuard 仪表盘的百分比是「拦截数 ÷ 总查询数」。日常流量里绝大多数是正常域名——淘宝、iCloud、微信、各种 CDN——所以 <strong>20–30% 才是健康值</strong>。网页测分（比如 adblock-tester.com）是另一个指标，测的是页面里的广告位被挡掉多少，那个上 90 才算好。</p></div>
+    </div>
 
-  <h3>「规则越多越好吗？」</h3>
-  <p>不是。我一开始装了 184 万条，结果误伤严重。删掉三个最激进的列表（1Hosts Xtra、HaGeZi Ultimate、CHN AdRules）后剩 90 万条，拦截效果几乎没变，误伤明显减少。重叠的列表不增加覆盖率，只增加误伤概率。</p>
+    <div class="acc-item">
+      <button class="acc-trigger" type="button" aria-expanded="false"><span class="acc-q">「规则越多越好吗？」</span><span class="acc-chev">⌄</span></button>
+      <div class="acc-content"><p>不是。我一开始装了 184 万条，结果误伤严重。删掉三个最激进的列表（1Hosts Xtra、HaGeZi Ultimate、CHN AdRules）后剩 90 万条，拦截效果几乎没变，误伤明显减少。重叠的列表不增加覆盖率，只增加误伤概率。</p></div>
+    </div>
 
-  <h3>「能拦 YouTube 广告吗？」</h3>
-  <p>DNS 层拦不住。YouTube 的插播广告和正片<strong>共用同一个域名和 CDN</strong>（googlevideo.com），DNS 只能看到「你要连 googlevideo.com」，看不出这条流是广告还是正片。要拦只能靠浏览器插件或改版客户端。</p>
+    <div class="acc-item">
+      <button class="acc-trigger" type="button" aria-expanded="false"><span class="acc-q">「能拦 YouTube 广告吗？」</span><span class="acc-chev">⌄</span></button>
+      <div class="acc-content"><p>DNS 层拦不住。YouTube 的插播广告和正片<strong>共用同一个域名和 CDN</strong>（googlevideo.com），DNS 只能看到「你要连 googlevideo.com」，看不出这条流是广告还是正片。要拦只能靠浏览器插件或改版客户端。</p></div>
+    </div>
 
-  <h3>「为什么能拦 doubleclick 却拦不住某些广告？」</h3>
-  <p>看域名结构。像 <code>ads.pubmatic.com</code> 这种专门的广告域名，规则里一抓一个准。但如果广告和业务<strong>同域名不同路径</strong>（比如 <code>example.com/track</code>），DNS 层完全无能为力——它只能看域名，看不到路径。</p>
+    <div class="acc-item">
+      <button class="acc-trigger" type="button" aria-expanded="false"><span class="acc-q">「为什么能拦 doubleclick 却拦不住某些广告？」</span><span class="acc-chev">⌄</span></button>
+      <div class="acc-content"><p>看域名结构。像 <code>ads.pubmatic.com</code> 这种专门的广告域名，规则里一抓一个准。但如果广告和业务<strong>同域名不同路径</strong>（比如 <code>example.com/track</code>），DNS 层完全无能为力——它只能看域名，看不到路径。</p></div>
+    </div>
+  </div>
 
   <div class="end">
     <p>这套配置的价值不在「照抄就能用」，而在那个排查顺序。DNS 的问题之所以难查，是因为症状伪装成别的问题——打不开网页、VPN 断了、某个网站特别慢。养成「逐跳 dig」的习惯，大部分问题五分钟内能定位。</p>
-    <p><a href="../index.html">← 回到首页</a></p>
+    <p><a class="home-btn" href="../index.html">← 回到首页</a></p>
   </div>
 
 </article>
@@ -362,6 +469,131 @@ dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></c
   if(btn)btn.addEventListener("click",function(){
     set(root.getAttribute("data-theme")==="dark"?"light":"dark");
   });
+})();
+</script>
+
+<div class="toaster" id="toaster" aria-live="polite"></div>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* Switch: 同步 aria-checked，旋钮滑过时膨胀 */
+  var sw=document.getElementById("themeBtn");
+  function syncSwitch(){if(sw)sw.setAttribute("aria-checked",root.getAttribute("data-theme")==="dark"?"true":"false")}
+  syncSwitch();
+  if(sw)sw.addEventListener("click",function(){
+    var b=this;b.classList.add("flipping");
+    setTimeout(function(){b.classList.remove("flipping")},320);
+    setTimeout(syncSwitch,30);
+  });
+
+  /* GlassToaster (arrive) */
+  function showToast(title,desc){
+    var box=document.getElementById("toaster");if(!box)return;
+    var el=document.createElement("div");
+    el.className="toast";el.setAttribute("role","status");
+    el.innerHTML='<span class="toast-ic">✓</span><span class="toast-tx"><b></b>'+(desc?'<span></span>':'')+'</span><button class="toast-x" type="button" aria-label="关闭">✕</button>';
+    el.querySelector("b").textContent=title;
+    if(desc)el.querySelector(".toast-tx span").textContent=desc;
+    box.appendChild(el);
+    var done=false;
+    var kill=function(){if(done)return;done=true;el.classList.add("out");setTimeout(function(){el.remove()},280)};
+    setTimeout(kill,5000);
+    el.querySelector(".toast-x").addEventListener("click",kill);
+    el.addEventListener("click",function(e){if(!e.target.closest(".toast-x"))kill()});
+    while(box.children.length>3)box.firstChild.remove();
+  }
+  function copyText(text,msg){
+    function done(){showToast(msg)}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy")}catch(e){}
+      ta.remove();done();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+  }
+
+  /* Button Group: 复制文章链接 */
+  var copyLink=document.getElementById("copyLinkBtn");
+  if(copyLink)copyLink.addEventListener("click",function(){
+    copyText(location.href,"文章链接已复制");
+  });
+
+  /* 代码块复制按钮 */
+  document.querySelectorAll("pre").forEach(function(pre){
+    var b=document.createElement("button");
+    b.type="button";b.className="copy-code";b.textContent="复制";
+    b.setAttribute("aria-label","复制代码");
+    b.addEventListener("click",function(){
+      copyText(pre.textContent.replace(/^\s+|\s+$/g,""),"代码已复制");
+    });
+    pre.appendChild(b);
+  });
+
+  /* GlassAccordion (part, tiles): FAQ 瓷砖，单开 */
+  var acc=document.getElementById("faqAcc");
+  if(acc)acc.addEventListener("click",function(e){
+    var tr=e.target.closest(".acc-trigger");if(!tr)return;
+    var item=tr.closest(".acc-item"),wasOpen=item.classList.contains("open");
+    acc.querySelectorAll(".acc-item").forEach(function(x){x.classList.remove("open");x.querySelector(".acc-trigger").setAttribute("aria-expanded","false")});
+    if(!wasOpen){item.classList.add("open");tr.setAttribute("aria-expanded","true")}
+  });
+
+  /* GlassSearch (find): 目录内搜索，回车跳到第一个匹配 */
+  var tocInput=document.getElementById("tocSearch"),tocClear=document.getElementById("tocClear");
+  var tocWrap=tocInput?tocInput.closest(".toc-search"):null;
+  var tocItems=Array.prototype.slice.call(document.querySelectorAll(".toc ol li"));
+  function filterToc(){
+    var q=tocInput.value.trim().toLowerCase();
+    tocItems.forEach(function(li){
+      li.classList.toggle("hidden",q.length>0&&li.textContent.toLowerCase().indexOf(q)===-1);
+    });
+    if(tocWrap)tocWrap.classList.toggle("has-text",q.length>0);
+  }
+  if(tocInput){
+    tocInput.addEventListener("input",filterToc);
+    tocInput.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){
+        var first=tocItems.filter(function(li){return !li.classList.contains("hidden")})[0];
+        if(first){var a=first.querySelector("a");if(a)a.click()}
+      }
+      if(e.key==="Escape"){tocInput.value="";filterToc();tocInput.blur()}
+    });
+  }
+  if(tocClear)tocClear.addEventListener("click",function(){
+    tocInput.value="";filterToc();tocInput.focus();
+  });
+
+  /* 目录跳转目标短暂高亮 */
+  document.querySelectorAll(".toc a").forEach(function(a){
+    a.addEventListener("click",function(){
+      var t=document.querySelector(a.getAttribute("href"));
+      if(t){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}
+    });
+  });
+
+  /* sweepPage (turn): 返回首页前颜色波扫过 */
+  function sweepTo(url){
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){location.href=url;return}
+    var s=document.getElementById("sweep");if(!s){location.href=url;return}
+    s.classList.add("go");
+    setTimeout(function(){location.href=url},480);
+  }
+  document.querySelectorAll('a[href="../index.html"]').forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();sweepTo(a.getAttribute("href"))});
+  });
+
+  /* GlassCard (hold): 目录边缘随指针亮起 */
+  var toc=document.querySelector(".toc");
+  if(toc)toc.addEventListener("mousemove",function(e){
+    var r=toc.getBoundingClientRect();
+    toc.style.setProperty("--mx",(e.clientX-r.left)+"px");
+    toc.style.setProperty("--my",(e.clientY-r.top)+"px");
+  },{passive:true});
 })();
 </script>
 </body>
