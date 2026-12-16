@@ -239,6 +239,104 @@ pre:hover .copy-code,pre:focus-within .copy-code{opacity:1;transform:scale(1)}
 /* 目录跳转目标短暂高亮 */
 @keyframes flashBg{0%{background:var(--accent-soft)}100%{background:transparent}}
 h2.flash{animation:flashBg 2.2s ease;border-radius:8px}
+
+/* ===== v4 design layer: Taste / Impeccable / Emil / Lucide / Axe principles ===== */
+:root{
+  --muted:#5d5746;                 /* AA on --bg (was #7a7462, ~3.9:1) */
+  --line:rgba(22,21,15,.16); --line-2:rgba(22,21,15,.08);
+  --r-sm:10px; --r-md:14px; --r-lg:20px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --dur:180ms; --dur-slow:260ms;
+  --focus:0 0 0 2px var(--bg),0 0 0 4px var(--ink-pink);
+}
+html[data-theme="dark"]{ --muted:#a39c8a; }
+/* anti-template: drop eyebrow labels, decorative numbering, marquee ticker */
+.eyebrow,.nav a b,.sec-head .mono,.ticker,.hero-foot .mono{display:none!important}
+.row-no{visibility:hidden}
+.hero{min-height:auto;padding:150px 0 72px}
+.hero-in{min-height:0}
+.hero-splats{opacity:.34}.hero-splats-2{opacity:.22}
+.h1{margin-top:0;font-size:clamp(3.2rem,9vw,8.2rem);line-height:1.02}
+.hero-grid{align-items:start;margin-top:44px}
+.lede{line-height:1.8}
+.hero-foot{margin-top:56px}
+/* header: quieter glass, one shadow level */
+.top-in{border-radius:var(--r-lg);box-shadow:0 10px 30px -22px rgba(22,21,15,.45)}
+.nav a{padding:8px 2px;transition:color var(--dur) var(--ease-out)}
+.nav a::after{transition:transform var(--dur-slow) var(--ease-out)}
+/* buttons: solid primary, press feedback, no float-up */
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);backdrop-filter:none;
+  transition:transform var(--dur) var(--ease-out),background var(--dur) var(--ease-out)}
+.btn:hover{background:var(--ink-pink);border-color:var(--ink-pink);color:#fff;transform:none}
+.btn:active{transform:scale(.97)}
+.btn-arrow{background:transparent;border-color:currentColor;box-shadow:none;transition:transform var(--dur) var(--ease-out)}
+.btn:hover .btn-arrow{transform:translate(1px,1px)}
+.textlink{transition:color var(--dur) var(--ease-out)}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:6px}
+/* NOW card: solid paper, ink only as a dot of colour */
+.now-card{background:var(--paper);backdrop-filter:none;border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:0 18px 40px -30px rgba(22,21,15,.5)}
+.now-card::before,.now-card::after{display:none}
+.now-splat{opacity:.5}
+/* sections: one clear rhythm, left edge aligned */
+.section{padding:clamp(64px,9vw,112px) 0}
+.sec-head h2{letter-spacing:-.02em}
+/* search + filters: solid, shared radius, visible states */
+.search{border-radius:var(--r-md);background:var(--paper);backdrop-filter:none;border-color:var(--line);box-shadow:none}
+.search:focus-within{border-color:var(--ink);box-shadow:var(--focus)}
+.search-clear{transform:scale(.95);transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out),color var(--dur)}
+.search.has-text .search-clear{transform:scale(1)}
+.search-clear svg,.sheet-close svg,.toast-x svg{width:14px;height:14px}
+.search-results{border-radius:var(--r-md);background:var(--paper);backdrop-filter:none;border-color:var(--line)}
+.fbtn,.langbtn{transition:color var(--dur) var(--ease-out)}
+.fbtn:active,.langbtn:active{transform:scale(.97)}
+/* project rows: editorial list, hover = wash only, no slide */
+.row{border-radius:var(--r-md);padding-left:16px;padding-right:16px;
+  transition:background var(--dur) var(--ease-out)}
+.row::before{display:none}
+.row:hover,.row:focus-visible{background:var(--paper);transform:none}
+.row:active{transform:scale(.995)}
+.row-t{transition:color var(--dur) var(--ease-out)}
+.row-a{transition:transform var(--dur) var(--ease-out),color var(--dur)}
+.row:hover .row-a{transform:translate(2px,-2px)}
+.badge-flow{animation:none!important}
+/* notes */
+.post-row{transition:background var(--dur) var(--ease-out);border-radius:var(--r-md);padding-left:16px;padding-right:16px}
+.post-row:hover{padding-left:16px;background:var(--paper)}
+.post-arrow{transition:transform var(--dur) var(--ease-out),color var(--dur)}
+/* chips: plain, one hover colour */
+.chip{background:transparent;backdrop-filter:none;border-color:var(--line);color:var(--ink-2);
+  transition:border-color var(--dur),color var(--dur),transform var(--dur) var(--ease-out)}
+.chip:hover,.chip:nth-child(n):hover{border-color:var(--ink);color:var(--ink);background:transparent;transform:none}
+.chip:active{transform:scale(.97)}
+/* sheet / toast: enter from .95, <=300ms, ease-out */
+.sheet-panel{border-radius:var(--r-lg)}
+.toast{border-radius:var(--r-md);background:var(--paper);backdrop-filter:none;animation:toastIn var(--dur-slow) var(--ease-out)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut var(--dur) var(--ease-out) forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(4px) scale(.98)}}
+.icon-btn,.ghost-btn{transition:transform var(--dur) var(--ease-out),color var(--dur),border-color var(--dur)}
+.icon-btn:active,.ghost-btn:active{transform:scale(.97)}
+/* article page */
+.article .lede{line-height:1.85}
+.toc,.note,.acc-item{border-radius:var(--r-md)}
+.acc-trigger{transition:color var(--dur) var(--ease-out)}
+.home-btn{transition:transform var(--dur) var(--ease-out)}
+.home-btn:active{transform:scale(.97)}
+/* cursor follower + grain: keep, but never on touch / reduced motion */
+@media (hover:none){.cursor,.cursor-ring{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .ticker-track{animation:none!important}
+}
+@media (max-width:640px){
+  .hero{padding:118px 0 52px}
+  .row,.post-row{padding-left:10px;padding-right:10px}
+  .now-card{max-width:none}
+}
+
 </style>
 </head>
 <body>
@@ -635,6 +733,22 @@ dig +short www.google.com @127.0.0.1 -p 7874   <span class="c"># clash</span></c
     toc.style.setProperty("--mx",(e.clientX-r.left)+"px");
     toc.style.setProperty("--my",(e.clientY-r.top)+"px");
   },{passive:true});
+})();
+</script>
+
+<script>
+/* Lucide-style unified stroke icons (inline SVG, 24 viewBox, stroke 2, round caps) */
+(function(){
+  var x='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  document.querySelectorAll('.search-clear,.sheet-close').forEach(function(el){
+    if(el.textContent.trim()==='\u2715'||el.textContent.trim()==='\u00d7') el.innerHTML=x;
+  });
+  var mo=new MutationObserver(function(){
+    document.querySelectorAll('.toast-x').forEach(function(el){
+      if(!el.querySelector('svg')) el.innerHTML=x;
+    });
+  });
+  var t=document.querySelector('.toaster'); if(t) mo.observe(t,{childList:true,subtree:true});
 })();
 </script>
 </body>
