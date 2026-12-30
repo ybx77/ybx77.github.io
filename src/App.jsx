@@ -153,8 +153,10 @@ export default function App() {
                   <CopyButton text="https://ybx77.github.io/" label={ui.copyLink} doneLabel={ui.copied} />
                 </div>
               </div>
+              <div className="now-wrap">
               <LiquidGlass className="now-glass" cornerRadius={22} displacementScale={42} blurAmount={0.06}
-                saturation={140} elasticity={0.12} padding="0px">
+                saturation={140} elasticity={0.12} padding="0px"
+                style={{ position: 'absolute', top: '50%', left: '50%', width: '100%' }}>
                 <aside className="now-card">
                   <div className="card-head"><span className="dot" /><span>{ui.nowTitle}</span></div>
                   <p>{ui.nowText}</p>
@@ -166,6 +168,7 @@ export default function App() {
                   </dl>
                 </aside>
               </LiquidGlass>
+              </div>
             </div>
             <div className="hero-foot">
               <span className="mono">4 PROJECTS · 3 LANGUAGES · SINCE 2026</span>
