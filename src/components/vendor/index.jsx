@@ -23,9 +23,9 @@ export function SplitText({ parts, className }) {
         <span key={pi} className={part.mark ? 'mark' : undefined} aria-hidden="true">
           {[...part.text].map((ch, ci) => (
             <motion.span key={ci} className="split-char"
-              initial={{ opacity: 0, y: '0.45em', rotate: 4, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, rotate: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.7, delay: 0.05 + (i++) * 0.055, ease: [0.16, 1, 0.3, 1] }}>
+              initial={{ opacity: 0, y: '0.25em' }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.03 + (i++) * 0.03, ease: [0.16, 1, 0.3, 1] }}>
               {ch === ' ' ? ' ' : ch}
             </motion.span>
           ))}

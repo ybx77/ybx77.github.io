@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import NumberFlow from '@number-flow/react';
-import LiquidGlass from 'liquid-glass-react';
 import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, closestCenter } from '@dnd-kit/core';
 import { SortableContext, useSortable, arrayMove, verticalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -154,10 +153,7 @@ export default function App() {
                 </div>
               </div>
               <div className="now-wrap">
-              <LiquidGlass className="now-glass" cornerRadius={22} displacementScale={42} blurAmount={0.06}
-                saturation={140} elasticity={0.12} padding="0px"
-                style={{ position: 'absolute', top: '50%', left: '50%', width: '100%' }}>
-                <aside className="now-card">
+              <aside className="now-card">
                   <div className="card-head"><span className="dot" /><span>{ui.nowTitle}</span></div>
                   <p>{ui.nowText}</p>
                   <dl className="now-list">
@@ -167,19 +163,15 @@ export default function App() {
                     <div><dt>{ui.playLabel}</dt><dd className="now-play"><Squid />{ui.playValue}</dd></div>
                   </dl>
                 </aside>
-              </LiquidGlass>
+              
               </div>
             </div>
             <div className="hero-foot">
-              <span className="mono">4 PROJECTS · 3 LANGUAGES · SINCE 2026</span>
+              <span className="mono">5 PROJECTS · 3 LANGUAGES · SINCE 2026</span>
               <a className="scroll" href="#work"><span>{ui.scroll}</span><i /></a>
             </div>
           </div>
         </section>
-
-        <div className="ticker" aria-hidden="true"><div className="ticker-track">
-          {[...TICKER, ...TICKER].map((t, i) => <span key={i}>{t}<em style={{ color: INKS[i % 4] }}>●</em></span>)}
-        </div></div>
 
         <section className="section" id="work"><div className="shell">
           <Reveal className="sec-head"><span className="tag">{ui.workTag}</span><h2>{ui.workTitle}</h2><p className="sec-desc">{ui.workDesc}</p></Reveal>
@@ -217,7 +209,7 @@ export default function App() {
           </DndContext>
         </div></section>
 
-        <section className="section" id="notes"><SplatDiv /><div className="shell">
+        <section className="section" id="notes"><div className="shell">
           <Reveal className="sec-head"><span className="tag">{ui.notesTag}</span><h2>{ui.notesTitle}</h2><p className="sec-desc">{ui.notesDesc}</p></Reveal>
           <Reveal><a className="post-row" href="posts/dns-setup.html">
             <span className="post-meta mono">2026.11.29 · 网络</span>
@@ -228,7 +220,7 @@ export default function App() {
           </a></Reveal>
         </div></section>
 
-        <section className="section" id="about"><SplatDiv /><div className="shell about-grid">
+        <section className="section" id="about"><div className="shell about-grid">
           <Reveal className="about-left"><span className="tag">{ui.aboutTag}</span><h2>{ui.aboutTitle}</h2></Reveal>
           <div className="about-right">
             <Reveal><p className="about-lead">{ui.aboutLead}</p></Reveal>
@@ -242,7 +234,7 @@ export default function App() {
           </div>
         </div></section>
 
-        <section className="section" id="colophon"><SplatDiv /><div className="shell about-grid">
+        <section className="section" id="colophon"><div className="shell about-grid">
           <Reveal className="about-left"><span className="tag">{ui.colophonTag}</span><h2>{ui.colophonTitle}</h2></Reveal>
           <Reveal><dl className="colo">{ui.colophon.map(c => (
             <div key={c.k}><dt>{c.k}</dt><dd dangerouslySetInnerHTML={{ __html: c.v }} /></div>))}</dl></Reveal>
