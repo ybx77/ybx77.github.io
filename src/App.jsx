@@ -5,6 +5,7 @@ import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, close
 import { SortableContext, useSortable, arrayMove, verticalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { PROJECTS, UI, STACK, TICKER } from './data.js';
+import CONTRIB from './contributions.json';
 import { SplitText, ShineButton, CopyButton, SpringSwitch, spring, springSoft } from './components/vendor/index.jsx';
 
 const H1 = {
@@ -72,6 +73,57 @@ function ProjectRow({ p, lang, ui, index, onOpen }) {
         <button type="button" className="card-drag" aria-label="drag to reorder" {...attributes} {...listeners}>⠿</button>
       </div>
     </motion.article>
+  );
+}
+
+function Heatmap({ ui, lang }) {
+  const days = CONTRIB.days;
+  const first = new Date(days[0].date + 'T00:00:00Z');
+  const offset = first.getUTCDay();
+  const cells = [...Array(offset).fill(null), ...days];
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  const monthFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : 'en-US', { month: 'short', timeZone: 'UTC' });
+  let lastLabel = -4;
+  const months = weeks.map((w, i) => {
+    const d = w.find(Boolean);
+    if (!d) return '';
+    const date = new Date(d.date + 'T00:00:00Z');
+    const prev = i > 0 ? weeks[i - 1].find(Boolean) : null;
+    const prevMonth = prev ? new Date(prev.date + 'T00:00:00Z').getUTCMonth() : -1;
+    if (date.getUTCMonth() !== prevMonth && i - lastLabel >= 3) { lastLabel = i; return monthFmt.format(date); }
+    return '';
+  });
+  const weekdays = { zh: ['一', '三', '五'], en: ['Mon', 'Wed', 'Fri'], ja: ['月', '水', '金'] }[lang];
+  return (
+    <div className="heat-wrap">
+      <div className="heat-scroll">
+        <div className="heat-grid" role="img" aria-label={ui.heatDesc.replace('{total}', CONTRIB.total)}>
+          <div className="heat-months" style={{ gridTemplateColumns: `repeat(${weeks.length}, 11px)` }}>
+            {months.map((m, i) => <span key={i}>{m}</span>)}
+          </div>
+          <div className="heat-body">
+            <div className="heat-days">
+              <span /><span>{weekdays[0]}</span><span /><span>{weekdays[1]}</span><span /><span>{weekdays[2]}</span><span />
+            </div>
+            <div className="heat-weeks">
+              {weeks.map((w, i) => (
+                <div className="heat-week" key={i}>
+                  {w.map((d, j) => d
+                    ? <span key={j} className={`heat-cell lv${d.level}`} title={`${d.date} · ${d.count ? `${d.count} ${ui.heatUnit}` : ui.heatNone}`} />
+                    : <span key={j} className="heat-cell empty" />)}
+                </div>))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="heat-legend">
+        <span>{ui.heatLess}</span>
+        {[0, 1, 2, 3, 4].map(l => <span key={l} className={`heat-cell lv${l}`} />)}
+        <span>{ui.heatMore}</span>
+        <a href="https://github.com/ybx77" target="_blank" rel="noopener">github.com/ybx77 ↗</a>
+      </div>
+    </div>
   );
 }
 
@@ -196,6 +248,12 @@ export default function App() {
               <span className="post-desc">去广告交给 AdGuard，分流交给 Clash，dnsmasq 只做管道。附排查顺序与六个坑。</span>
             </span><span className="post-arrow" aria-hidden="true">↗</span>
           </a></Reveal>
+        </div></section>
+
+        <section className="section" id="code"><div className="shell">
+          <Reveal className="sec-head"><h2>{ui.heatTitle}</h2>
+            <p className="sec-desc">{ui.heatDesc.replace('{total}', CONTRIB.total)}</p></Reveal>
+          <Reveal><Heatmap ui={ui} lang={lang} /></Reveal>
         </div></section>
 
         <section className="section" id="about"><div className="shell about-grid">
