@@ -12,7 +12,7 @@ const H1 = {
   en: [{ text: "Hi, I'm Elowen" }],
   ja: [{ text: 'こんにちは、Elowen です' }],
 };
-const H1B = { zh: '独立开发，在北京做工具', en: 'Indie developer in Beijing', ja: '北京でツールを作る個人開発者' };
+const H1B = { zh: '一名独立开发者', en: 'An indie developer', ja: '個人開発者' };
 const INKS = ['var(--ink-pink)', 'var(--ink-lime)', 'var(--ink-cyan)', 'var(--ink-yellow)'];
 
 function useClock() {
