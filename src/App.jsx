@@ -62,7 +62,6 @@ function ProjectRow({ p, lang, ui, index, onOpen }) {
       <button type="button" className="row-main" onClick={() => onOpen(p)}>
         <span className="row-title">{p.title[lang]}</span>
         <span className="row-desc">{p.desc[lang]}</span>
-        <span className="row-metrics">{p.metrics[lang].map(m => <em key={m}>{m}</em>)}</span>
       </button>
       <span className="row-meta mono">{p.year} · {p.cat === 'system' ? ui.catSystem : ui.catWeb}<br/><i style={{ background: p.langColor }} />{p.lang}</span>
       <span className="row-arrow" aria-hidden="true">↗</span>
@@ -167,7 +166,6 @@ export default function App() {
               </div>
             </div>
             <div className="hero-foot">
-              <span className="mono">5 PROJECTS · 3 LANGUAGES · SINCE 2026</span>
               <a className="scroll" href="#work"><span>{ui.scroll}</span><i /></a>
             </div>
           </div>
@@ -215,7 +213,7 @@ export default function App() {
             <span className="post-meta mono">2026.11.29 · 网络</span>
             <span className="post-body">
               <span className="post-title">OpenClash 与 AdGuard Home 的分层 DNS</span>
-              <span className="post-desc">去广告交给 AdGuard，分流交给 Clash，中间那层 dnsmasq 必须变成纯管道——否则它会绕过代理直接问运营商，把谷歌解析成 Facebook 的 IP。附排查顺序与六个坑。</span>
+              <span className="post-desc">去广告交给 AdGuard，分流交给 Clash，dnsmasq 只做管道。附排查顺序与六个坑。</span>
             </span><span className="post-arrow" aria-hidden="true">↗</span>
           </a></Reveal>
         </div></section>
@@ -226,7 +224,7 @@ export default function App() {
             <Reveal><p className="about-lead">{ui.aboutLead}</p></Reveal>
             <div className="principles">{ui.principles.map((pr, i) => (
               <Reveal key={pr.k}><div className="principle" style={{ '--ink': INKS[i % 4] }}>
-                <span className="mono">{pr.k}</span><h3>{pr.t}</h3><p>{pr.d}</p></div></Reveal>))}
+                <h3>{pr.t}</h3><p>{pr.d}</p></div></Reveal>))}
             </div>
             <Reveal><p className="about-extra"><span className="squid"><Squid size={22} /></span>{ui.aboutExtra}</p></Reveal>
             <Reveal><div className="stack"><h3 className="mini">{ui.stackTitle}</h3>

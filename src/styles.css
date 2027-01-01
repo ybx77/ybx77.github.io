@@ -208,3 +208,73 @@ body{line-height:1.75}
 .row{gap:var(--s5)}
 @media(max-width:600px){:root{--pad:20px}.hero-grid,.about-grid{gap:var(--s7)}}
 @media(min-width:840px) and (max-width:1199px){:root{--pad:40px}}
+
+/* === v2 2027-01-02: 文字层级 — 四级架构/字号反差/文案减法 (design-prompt.md) ===
+   阶梯(1.25/1.414): 辅助12 / 正文16 / 导语20 / 项目题40 / 章节题56 / 主标题128 (桌面)
+   主标题:正文 = 8:1; 章节题:正文=3.5:1; 间距只用 --s1..--s10 */
+body{font-size:16px;line-height:1.75}
+.hero{padding:var(--s10) 0 var(--s9)}
+.hero-bg{width:min(320px,48vw);opacity:.28}
+.eyebrow{font-size:12px;letter-spacing:.16em;margin:0 0 var(--s5)}
+.h1{font-size:clamp(56px,11vw,128px);line-height:1;margin:0 0 var(--s7);letter-spacing:-.01em}
+.lede{font-size:20px;line-height:1.75;max-width:24em;margin:0;color:var(--ink)}
+.hero-cta{margin-top:var(--s7);gap:var(--s6)}
+.hero-grid{gap:var(--s8);align-items:end}
+.now-card{border:0;border-top:2px solid var(--ink);border-radius:0;padding:var(--s5) 0 0}
+.now-card p{font-size:16px;margin:var(--s3) 0 var(--s5)}
+.card-head{font-size:12px}
+.now-list{gap:var(--s2)}
+.now-list div{padding-top:var(--s2)}
+.now-list dt{font-size:12px}
+.now-list dd{font-size:14px;font-weight:600}
+.hero-foot{margin-top:var(--s9);justify-content:flex-start}
+.scroll{font-size:14px;min-height:44px}
+.section{padding:var(--s10) 0}
+.sec-head{margin-bottom:var(--s8)}
+.tag{font-size:12px;letter-spacing:.16em}
+.sec-head h2,.about-left h2{font-size:clamp(40px,6vw,56px);line-height:1.1;margin:var(--s3) 0 var(--s4)}
+.sec-desc{font-size:16px;max-width:32em}
+.search{max-width:400px}
+.filters{margin:var(--s7) 0 var(--s4)}
+.row{padding:var(--s7) var(--s1);gap:var(--s5);align-items:start}
+.row-num{font-family:var(--mono);font-size:13px;padding-top:var(--s3)}
+.row-main{gap:var(--s2)}
+.row-title{font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+.row-desc{font-size:16px;line-height:1.75;max-width:36em}
+.row-meta{font-size:12px;padding-top:var(--s3)}
+.post-row{padding:var(--s7) var(--s1);gap:var(--s5)}
+.post-title{font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+.post-desc{font-size:16px;line-height:1.75;max-width:36em}
+.post-meta{font-size:12px;padding-top:var(--s3)}
+.about-lead{font-size:22px;line-height:1.75;max-width:30em}
+.principles{gap:var(--s7);margin:var(--s8) 0}
+.principle{padding-top:var(--s4)}
+.principle h3{font-size:20px;margin:0 0 var(--s2)}
+.principle p{font-size:15px;line-height:1.75}
+.about-extra{font-size:16px}
+.mini{font-size:12px}
+.chips{gap:var(--s4);margin-top:var(--s3)}
+.chip{font-size:14px;padding:0}
+.colo div{padding:var(--s4) 0;gap:var(--s5)}
+.colo dt{font-size:14px}
+.colo dd{font-size:16px}
+.foot{padding:var(--s9) 0 var(--s7)}
+.foot-word{font-size:clamp(48px,8vw,80px)}
+.foot-meta{margin-top:var(--s6);gap:var(--s5);font-size:14px}
+.sheet-title{font-size:clamp(32px,5vw,48px);line-height:1.1}
+.sheet-para{font-size:17px;line-height:1.75;max-width:36em}
+.points{gap:var(--s6);margin:var(--s4) 0 var(--s6)}
+.points h4{font-size:17px;margin:0 0 var(--s1)}
+.points p{font-size:15px;line-height:1.75}
+@media(max-width:600px){
+ .hero{padding:var(--s8) 0 var(--s7)}
+ .h1{font-size:56px;margin-bottom:var(--s6)}
+ .lede{font-size:18px;max-width:20em}
+ .section{padding:var(--s9) 0}
+ .sec-head{margin-bottom:var(--s7)}
+ .sec-head h2,.about-left h2{font-size:40px}
+ .row{padding:var(--s6) var(--s1)}
+ .row-title,.post-title{font-size:28px}
+ .about-lead{font-size:20px}
+ .hero-foot{margin-top:var(--s7)}
+}
