@@ -49,16 +49,16 @@ export const PROJECTS=[
  github:"https://github.com/ybx77/grade-ocr-entry",live:"https://chengji-peach.vercel.app"},
 {id:"generative-soundscape",cat:"web",year:"2027",lang:"JavaScript",langColor:"#5ea3e6",num:"05",
  metrics:{zh:["纯 Web Audio 合成","四种模式","天气与时段驱动","无音频文件"],en:["Pure Web Audio synthesis","Four modes","Weather & time driven","No audio files"],ja:["Web Audio 合成のみ","4つのモード","天気と時刻で変化","音声ファイルなし"]},
- title:{zh:"生成声景",en:"Generative Soundscape",ja:"生成サウンドスケープ"},
- desc:{zh:"仿 Endel 的实时生成声景：放松、专注、睡眠、活动四种模式，声音全在浏览器里合成。",en:"An Endel-style generative soundscape: relax, focus, sleep, and activity modes, synthesized live in the browser.",ja:"Endel 風の生成サウンドスケープ。リラックス、集中、睡眠、活動の4モードをブラウザ内で合成します。"},
- para:{zh:"没有音频文件，全部用 Web Audio 实时合成。声音跟着时段、天气、心率和页面活动变，还在更新中。",en:"No audio files — everything is synthesized in real time with Web Audio. The sound follows the time of day, weather, heart rate, and page activity. Still being updated.",ja:"音声ファイルはなく、すべて Web Audio でリアルタイム合成。時刻、天気、心拍、ページの動きに合わせて音が変わります。更新中です。"},
+ title:{zh:"浮声 Floatone",en:"Floatone",ja:"浮声 Floatone"},
+ desc:{zh:"实时生成声景。所有声音由浏览器用 Web Audio 现场合成，没有音频文件。",en:"A real-time generative soundscape. Every sound is synthesized live in the browser with Web Audio — no audio files.",ja:"リアルタイム生成サウンドスケープ。すべての音をブラウザの Web Audio でその場で合成します。音声ファイルはありません。"},
+ para:{zh:"声音跟着时辰、心率、天气和页面活动实时变化。放松、专注、睡眠、活动四种状态，也能按时段自动。",en:"The sound shifts with the time of day, heart rate, weather, and page activity. Relax, focus, sleep, and activity — or automatic by time of day.",ja:"音は時刻、心拍、天気、ページの動きに合わせてリアルタイムに変化します。リラックス、集中、睡眠、活動の4状態と、時刻による自動切替。"},
  points:{
   zh:[["四种模式","放松、专注、睡眠、活动，也能按时段自动切换。"],["跟着环境变","昼夜与超日节律、实时天气（Open-Meteo）、心率滑块、页面活动一起驱动。"],["功能性和声","每日调性、定时淡出，听着不重复。"],["本地录制与分享","可录制保存，也能生成分享链接。"]],
   en:[["Four modes","Relax, focus, sleep, and activity, or automatic by time of day."],["Driven by context","Circadian and ultradian rhythms, live weather (Open-Meteo), a heart-rate slider, and page activity."],["Functional harmony","A daily key and timed fade-out; it never loops the same."],["Record & share","Record locally, or share a link to your setup."]],
   ja:[["4つのモード","リラックス、集中、睡眠、活動。時刻による自動切替も可能。"],["環境で変化","概日・超日リズム、リアルタイム天気（Open-Meteo）、心拍スライダー、ページの動きで駆動。"],["機能的ハーモニー","日替わりの調性とタイマー・フェードアウト。同じ繰り返しにはなりません。"],["録音と共有","ローカル録音と共有リンクに対応。"]]
  },
  stack:["Web Audio API","Open-Meteo","Real-time synthesis"],
- github:"https://github.com/ybx77/endel-soundscape",live:"https://ybx77.github.io/endel-soundscape/"}
+ github:"https://github.com/ybx77/floatone",live:"https://ybx77.github.io/floatone/"}
 ];
 
 export const UI={
