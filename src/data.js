@@ -70,14 +70,13 @@ lede:"五个做完、能跑的软件。麻烦的都在后台，你看到的尽�
 ctaWork:"查看项目",
 nowTitle:"NOW / 现在",
 nowText:"5 个项目，还在维护。",
-clockLabel:"本地时间",placeLabel:"所在",placeValue:"上海 · UTC+8",statusLabel:"状态",statusValue:"不定期更新",playLabel:"游戏",playValue:"斯普拉遁 3",
+clockLabel:"本地时间",placeLabel:"所在",placeValue:"北京 · UTC+8",statusLabel:"状态",statusValue:"不定期更新",
 scroll:"向下浏览",workTag:"01 / SELECTED WORK",workTitle:"精选项目",workDesc:"点一行，看细节。",
 filterAll:"全部",filterSystem:"系统与桌面",filterWeb:"网页工具",
 searchPh:"搜索项目…",searchEmpty:"没有找到匹配的结果",copyLink:"复制链接",copied:"链接已复制",
 catSystem:"系统 / 桌面",catWeb:"网页",
 aboutTag:"03 / ABOUT",aboutTitle:"关于",
 aboutLead:"我做系统工具和网页工具。能用标准库就不用第三方，数据尽量留在本地，做完能跑了再公开。",
-  aboutExtra:"平时玩斯普拉遁 3。",
 stackTitle:"常用技术",
 principles:[
 {k:"LESS DEPENDENCY",t:"减少依赖",d:"标准库能解决的，不引第三方。"},
@@ -92,7 +91,7 @@ colophon:[
 {k:"源码",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"技术细节",pointsTitle:"技术要点",stackHead:"技术栈",
 githubBtn:"GitHub 仓库 ↗",liveBtn:"在线访问 ↗",closeLabel:"关闭",
-footerSource:"源码 · github.com/ybx77",fresh:"保持新鲜。",rights:"© 2026 Elowen"},
+footerSource:"源码 · github.com/ybx77",fresh:"",rights:"© 2026 Elowen"},
 en:{docLang:"en",title:"Elowen — Personal Site",
 navWork:"Work",navNotes:"Notes",navAbout:"About",navSite:"Site",notesTag:"02 / NOTES",notesTitle:"Notes",notesDesc:"Setup and debugging, written down.",
 eyebrow:"Independent developer",
@@ -101,14 +100,13 @@ lede:"Five finished, working tools. The messy parts stay in the background; what
 ctaWork:"View work",
 nowTitle:"NOW",
 nowText:"Five projects, still maintained.",
-clockLabel:"Local time",placeLabel:"Based in",placeValue:"Shanghai · UTC+8",statusLabel:"Status",statusValue:"Updated when there's time",playLabel:"Game",playValue:"Splatoon 3",
+clockLabel:"Local time",placeLabel:"Based in",placeValue:"Beijing · UTC+8",statusLabel:"Status",statusValue:"Updated when there's time",
 scroll:"Scroll",workTag:"01 / SELECTED WORK",workTitle:"Selected Work",workDesc:"Pick a row for the detail.",
 filterAll:"All",filterSystem:"System & Desktop",filterWeb:"Web Tools",
 searchPh:"Search projects…",searchEmpty:"No matches found",copyLink:"Copy link",copied:"Link copied",
 catSystem:"System / Desktop",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"About",
 aboutLead:"I build system utilities and web tools. Standard library over third-party, data stays local, nothing public until it runs.",
-  aboutExtra:"Plays Splatoon 3 on the side.",
 stackTitle:"Technologies",
 principles:[
 {k:"LESS DEPENDENCY",t:"Fewer dependencies",d:"If the standard library can do it, no third-party package."},
@@ -123,7 +121,7 @@ colophon:[
 {k:"Source",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"Technical detail",pointsTitle:"Key points",stackHead:"Stack",
 githubBtn:"GitHub Repository ↗",liveBtn:"Live Site ↗",closeLabel:"Close",
-footerSource:"Source · github.com/ybx77",fresh:"Stay Fresh!",rights:"© 2026 Elowen"},
+footerSource:"Source · github.com/ybx77",fresh:"",rights:"© 2026 Elowen"},
 ja:{docLang:"ja",title:"Elowen — 個人サイト",
 navWork:"プロジェクト",navNotes:"ノート",navAbout:"プロフィール",navSite:"サイト",notesTag:"02 / NOTES",notesTitle:"技術ノート",notesDesc:"設定と排障の記録。",
 eyebrow:"個人開発",
@@ -132,14 +130,13 @@ lede:"完成して動くものだけ。面倒な部分は裏側に、使う側�
 ctaWork:"作品を見る",
 nowTitle:"NOW / 現在",
 nowText:"5プロジェクトを保守中。",
-clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"上海 · UTC+8",statusLabel:"状況",statusValue:"不定期更新",playLabel:"ゲーム",playValue:"スプラトゥーン3",
+clockLabel:"現地時刻",placeLabel:"拠点",placeValue:"北京 · UTC+8",statusLabel:"状況",statusValue:"不定期更新",
 scroll:"スクロール",workTag:"01 / SELECTED WORK",workTitle:"厳選プロジェクト",workDesc:"行を選ぶと詳細を表示。",
 filterAll:"すべて",filterSystem:"システム・デスクトップ",filterWeb:"Web ツール",
 searchPh:"プロジェクトを検索…",searchEmpty:"一致する結果がありません",copyLink:"リンクをコピー",copied:"リンクをコピーしました",
 catSystem:"システム / デスクトップ",catWeb:"Web",
 aboutTag:"03 / ABOUT",aboutTitle:"プロフィール",
 aboutLead:"システムツールと Web ツールを作っています。標準ライブラリ優先、データはローカル、動くものだけ公開。",
-  aboutExtra:"スプラトゥーン3もやります。",
 stackTitle:"主な技術",
 principles:[
 {k:"LESS DEPENDENCY",t:"依存を最小限に",d:"標準ライブラリで済むなら、外部パッケージは入れない。"},
@@ -154,9 +151,9 @@ colophon:[
 {k:"ソース",v:'<a href="https://github.com/ybx77/ybx77.github.io" target="_blank" rel="noopener">github.com/ybx77/ybx77.github.io</a>'}],
 detailTag:"技術詳細",pointsTitle:"技術ポイント",stackHead:"スタック",
 githubBtn:"GitHub リポジトリ ↗",liveBtn:"ライブサイト ↗",closeLabel:"閉じる",
-footerSource:"ソース · github.com/ybx77",fresh:"フレッシュに。",rights:"© 2026 Elowen"}
+footerSource:"ソース · github.com/ybx77",fresh:"",rights:"© 2026 Elowen"}
 };
 
 export const STACK=["C++","libnx","Python","Electron","Node.js","JavaScript","Canvas","Tesseract.js","ZIP · SHA-256","GitHub Pages"];
-export const TICKER=["SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","REACT + VITE","GITHUB PAGES","SPLATOON 3","SHANGHAI","SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","REACT + VITE","GITHUB PAGES","SPLATOON 3","SHANGHAI"];
+export const TICKER=["SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","REACT + VITE","GITHUB PAGES","BEIJING","SYSTEM UTILITIES","DESKTOP APPS","WEB TOOLS","LOCAL FIRST","ZERO DEPENDENCY","REACT + VITE","GITHUB PAGES","BEIJING"];
 

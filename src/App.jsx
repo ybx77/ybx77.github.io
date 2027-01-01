@@ -159,7 +159,6 @@ export default function App() {
                     <div><dt>{ui.clockLabel}</dt><dd>{clock}</dd></div>
                     <div><dt>{ui.placeLabel}</dt><dd>{ui.placeValue}</dd></div>
                     <div><dt>{ui.statusLabel}</dt><dd>{ui.statusValue}</dd></div>
-                    <div><dt>{ui.playLabel}</dt><dd className="now-play"><Squid />{ui.playValue}</dd></div>
                   </dl>
                 </aside>
               
@@ -226,7 +225,6 @@ export default function App() {
               <Reveal key={pr.k}><div className="principle" style={{ '--ink': INKS[i % 4] }}>
                 <h3>{pr.t}</h3><p>{pr.d}</p></div></Reveal>))}
             </div>
-            <Reveal><p className="about-extra"><span className="squid"><Squid size={22} /></span>{ui.aboutExtra}</p></Reveal>
             <Reveal><div className="stack"><h3 className="mini">{ui.stackTitle}</h3>
               <div className="chips">{STACK.map(s => <span className="chip" key={s}>{s}</span>)}</div></div></Reveal>
           </div>
