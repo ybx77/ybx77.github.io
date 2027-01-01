@@ -278,3 +278,62 @@ body{font-size:16px;line-height:1.75}
  .about-lead{font-size:20px}
  .hero-foot{margin-top:var(--s7)}
 }
+
+/* === caicai-inspired 2027-01-02: 白底/无衬线/打招呼首屏/三列卡片/文字标签 === */
+:root{--bg:#fff;--paper:#fff;--ink:#171717;--muted:#6b7280;--line:#e5e7eb;--accent:#171717}
+[data-theme=dark]{--bg:#0a0a0a;--paper:#0a0a0a;--ink:#f5f5f5;--muted:#a3a3a3;--line:#262626;--accent:#f5f5f5}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
+.shell{max-width:1180px}
+.progress{display:none}
+.top{border-bottom:0;background:var(--bg)}
+.top-in{height:72px;gap:48px}
+.brand{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.06em}
+.nav{gap:36px;margin-left:0}
+.nav a{font-size:15px}
+.nav a::after{background:var(--ink);height:1px}
+.hero{padding:96px 0 64px}
+.h1{font-family:var(--sans);font-weight:600;font-size:clamp(30px,4.2vw,44px);line-height:1.35;letter-spacing:0;margin:0 0 28px}
+.lede{font-size:16px;line-height:1.85;max-width:42em;color:var(--muted)}
+.hero-meta{margin-top:24px;font-size:14px;color:var(--muted)}
+.hero-cta{margin-top:28px;gap:28px}
+.textlink{border-bottom:1px solid var(--ink);font-weight:500}
+.section{padding:72px 0}
+.sec-head{margin-bottom:36px}
+.tag{display:none}
+.sec-head h2,.about-left h2{font-family:var(--sans);font-weight:600;font-size:20px;margin:0 0 14px}
+.sec-desc{font-size:15px;color:var(--muted)}
+.search{max-width:360px;border-bottom:1px solid var(--line)}
+.filters{margin:28px 0 40px;justify-content:flex-start;gap:32px}
+.fbtn{font-size:19px;padding:8px 2px;color:var(--muted);min-height:44px}
+.fbtn.on{color:var(--ink);font-weight:600}
+.filter-lens{border-bottom:0}
+.count{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 36px}
+.card{display:flex;flex-direction:column;gap:16px}
+.card.dragging{opacity:.85}
+.card-visual{position:relative;aspect-ratio:4/3;background:#fafafa;border:1px solid #f0f0f0;border-radius:4px;display:grid;place-items:center;width:100%}
+[data-theme=dark] .card-visual{background:#141414;border-color:#1f1f1f}
+.card-num{font-size:64px;font-weight:600;line-height:1}
+.card-lang{position:absolute;right:16px;bottom:14px;color:var(--muted)}
+.row-main{gap:10px}
+.row-title{font-family:var(--sans);font-weight:600;font-size:16px;line-height:1.5}
+.row-desc{font-size:14.5px;line-height:1.8;color:var(--muted)}
+.card-tags{display:flex;gap:8px;align-items:center;margin-top:auto}
+.card-tags span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.card-drag{margin-left:auto;color:var(--muted);cursor:grab;min-width:44px;min-height:44px}
+.post-row{grid-template-columns:1fr 24px;padding:28px 0;border:0;border-bottom:1px solid var(--line)}
+.post-meta{display:none}
+.post-title{font-family:var(--sans);font-weight:600;font-size:17px}
+.post-desc{font-size:15px;max-width:44em}
+.about-grid{grid-template-columns:1fr;gap:0}
+.about-lead{font-size:16.5px;line-height:1.9;max-width:44em;color:var(--muted)}
+.principles{gap:36px;margin:44px 0}
+.principle{border-top:1px solid var(--line)}
+.principle h3{font-family:var(--sans);font-weight:600;font-size:16px}
+.principle p{font-size:14.5px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13.5px}
+.colo{max-width:720px}
+.foot-word{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:.06em;text-transform:uppercase}
+.sheet-title{font-family:var(--sans);font-weight:600}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:1fr;gap:44px}.hero{padding:64px 0 48px}.h1{font-size:29px}.fbtn{font-size:17px}.section{padding:56px 0}}

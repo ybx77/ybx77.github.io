@@ -8,10 +8,11 @@ import { PROJECTS, UI, STACK, TICKER } from './data.js';
 import { SplitText, ShineButton, CopyButton, SpringSwitch, spring, springSoft } from './components/vendor/index.jsx';
 
 const H1 = {
-  zh: [{ text: 'Elowen 的' }, { text: '作品', mark: true }, { text: '。' }],
-  en: [{ text: 'Work by ' }, { text: 'Elowen', mark: true }, { text: '.' }],
-  ja: [{ text: 'Elowen の' }, { text: '作品', mark: true }, { text: '。' }],
+  zh: [{ text: '嗨，我是 Elowen' }],
+  en: [{ text: "Hi, I'm Elowen" }],
+  ja: [{ text: 'こんにちは、Elowen です' }],
 };
+const H1B = { zh: '独立开发，在北京做工具', en: 'Indie developer in Beijing', ja: '北京でツールを作る個人開発者' };
 const INKS = ['var(--ink-pink)', 'var(--ink-lime)', 'var(--ink-cyan)', 'var(--ink-yellow)'];
 
 function useClock() {
@@ -52,20 +53,25 @@ const Reveal = ({ children, className }) => (
 function ProjectRow({ p, lang, ui, index, onOpen }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: p.id });
   return (
-    <motion.div ref={setNodeRef} layout
+    <motion.article ref={setNodeRef} layout
       style={{ transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 5 : undefined }}
-      className={`row ${isDragging ? 'dragging' : ''}`}
+      className={`card ${isDragging ? 'dragging' : ''}`}
       initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.985 }}
       transition={springSoft}>
-      <button type="button" className="row-num" aria-label="drag to reorder" {...attributes} {...listeners}
-        style={{ color: INKS[index % 4] }}>{p.num}</button>
+      <button type="button" className="card-visual" onClick={() => onOpen(p)} aria-label={p.title[lang]}>
+        <span className="card-num" style={{ color: INKS[index % 4] }}>{p.num}</span>
+        <span className="card-lang mono">{p.lang}</span>
+      </button>
       <button type="button" className="row-main" onClick={() => onOpen(p)}>
         <span className="row-title">{p.title[lang]}</span>
         <span className="row-desc">{p.desc[lang]}</span>
       </button>
-      <span className="row-meta mono">{p.year} · {p.cat === 'system' ? ui.catSystem : ui.catWeb}<br/><i style={{ background: p.langColor }} />{p.lang}</span>
-      <span className="row-arrow" aria-hidden="true">↗</span>
-    </motion.div>
+      <div className="card-tags">
+        <span>{p.cat === 'system' ? ui.catSystem : ui.catWeb}</span>
+        <span>{p.year}</span>
+        <button type="button" className="card-drag" aria-label="drag to reorder" {...attributes} {...listeners}>⠿</button>
+      </div>
+    </motion.article>
   );
 }
 
@@ -113,10 +119,10 @@ export default function App() {
     <div className="page">
       <motion.div className="progress" style={{ scaleX: progress }} aria-hidden="true" />
       <header className="top"><div className="shell top-in">
-        <a className="brand" href="#top"><span className="brand-dot" />elowen<span className="brand-reg">®</span></a>
+        <a className="brand" href="#top">ELOWEN</a>
         <nav className="nav" aria-label="Main">
           {[['#work', '01', ui.navWork], ['#notes', '02', ui.navNotes], ['#about', '03', ui.navAbout], ['#colophon', '04', ui.navSite]]
-            .map(([h, n, t]) => <a key={h} href={h}><b>{n}</b><span>{t}</span></a>)}
+            .map(([h, n, t]) => <a key={h} href={h}><span>{t}</span></a>)}
         </nav>
         <div className="top-ctl">
           <LayoutGroup id="lang">
@@ -134,38 +140,13 @@ export default function App() {
 
       <main id="main">
         <section className="hero" id="top">
-          <motion.div className="hero-bg" aria-hidden="true"
-            animate={reduce ? {} : { x: [0, 26, -14, 0], y: [0, -18, 10, 0] }}
-            transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}>
-            <Splats className="hero-splats" />
-          </motion.div>
           <div className="shell hero-in">
-            <p className="eyebrow">{ui.eyebrow}</p>
-            <h1 className="h1"><SplitText key={lang} parts={H1[lang]} /></h1>
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <p className="lede">{ui.lede}</p>
-                <div className="hero-cta">
-                  <ShineButton href="#work">{ui.ctaWork}<span className="btn-arrow">↘</span></ShineButton>
-                  <a className="textlink" href="https://github.com/ybx77" target="_blank" rel="noopener">GitHub ↗</a>
-                  <CopyButton text="https://ybx77.github.io/" label={ui.copyLink} doneLabel={ui.copied} />
-                </div>
-              </div>
-              <div className="now-wrap">
-              <aside className="now-card">
-                  <div className="card-head"><span className="dot" /><span>{ui.nowTitle}</span></div>
-                  <p>{ui.nowText}</p>
-                  <dl className="now-list">
-                    <div><dt>{ui.clockLabel}</dt><dd>{clock}</dd></div>
-                    <div><dt>{ui.placeLabel}</dt><dd>{ui.placeValue}</dd></div>
-                    <div><dt>{ui.statusLabel}</dt><dd>{ui.statusValue}</dd></div>
-                  </dl>
-                </aside>
-              
-              </div>
-            </div>
-            <div className="hero-foot">
-              <a className="scroll" href="#work"><span>{ui.scroll}</span><i /></a>
+            <h1 className="h1"><SplitText key={lang} parts={H1[lang]} /><br />{H1B[lang]}</h1>
+            <p className="lede">{ui.lede}</p>
+            <p className="hero-meta">{ui.placeValue} · {ui.clockLabel} {clock} · {ui.statusValue}</p>
+            <div className="hero-cta">
+              <a className="textlink" href="https://github.com/ybx77" target="_blank" rel="noopener">GitHub ↗</a>
+              <CopyButton text="https://ybx77.github.io/" label={ui.copyLink} doneLabel={ui.copied} />
             </div>
           </div>
         </section>
@@ -197,7 +178,7 @@ export default function App() {
 
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={visible.map(p => p.id)} strategy={verticalListSortingStrategy}>
-              <motion.div layout className="index">
+              <motion.div layout className="cards">
                 <AnimatePresence mode="popLayout">
                   {visible.map((p, i) => <ProjectRow key={p.id} p={p} lang={lang} ui={ui} index={i} onOpen={setOpen} />)}
                 </AnimatePresence>
